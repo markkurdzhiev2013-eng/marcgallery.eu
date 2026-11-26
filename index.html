@@ -9,11 +9,7 @@
 <meta property="og:description" content="Fine art акварели. Барселона · Велико Търново.">
 <meta property="og:url" content="https://marcgallery.eu/">
 <link rel="canonical" href="https://marcgallery.eu/">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="manifest" href="/site.webmanifest">
-
+<link rel="icon" type="image/png" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500&family=Marck+Script&display=swap" rel="stylesheet">
 <style>
@@ -261,6 +257,37 @@ body.promo .hd{top:40px}body.promo .hw{padding-top:170px}
 .qt{margin:34px auto 0;max-width:720px;text-align:center;font:400 clamp(1.9rem,3.4vw,2.8rem)/1.2 var(--scr);color:var(--ol2);position:relative}.qt::before{content:"“";display:block;font:500 6rem/.6 var(--serif);color:var(--gold);opacity:.6}
 .cuf{text-align:center;margin-top:18px;font:500 .7rem var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
 @media(max-width:900px){.pg,.sr{grid-template-columns:1fr}.sr:nth-child(even) .srm{order:0}.cuc{columns:1}.pg{margin-top:-4vw}.lg{padding:36px 26px 40px}}
+/* ===== лупа, рамка, филтри, запитване, преса, доставка, ваучер, въпроси ===== */
+.ov{overflow-y:auto}.en{font-style:italic;color:var(--gold)!important;font-size:.92rem}
+.lbi .zm{position:relative;overflow:hidden;max-width:100%;padding:16px;background:var(--paper);border:14px solid transparent;border-image:var(--goldg) 1;box-shadow:0 30px 80px -20px #000;cursor:zoom-in;touch-action:pan-y}
+.lbi .zm.on{cursor:zoom-out}.lbi .zm img{display:block;max-width:100%;max-height:calc(100dvh - 130px);width:auto;height:auto;padding:0;border:0;background:none;box-shadow:none;transition:transform .35s var(--e);will-change:transform}.lbi .zm.on img{transform:scale(2.6)}
+.lbi .zm.fm{border-image:linear-gradient(135deg,#8a6238,#3a2712 50%,#7a5530) 1;border-width:18px;padding:34px;background:#fffdf6;box-shadow:inset 0 0 18px rgba(0,0,0,.28),0 30px 80px -20px #000}
+.zh{position:absolute;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom,0px));text-align:center;font:500 .64rem var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#cfd3b4;pointer-events:none;margin:0}
+.fsw{display:flex;margin:10px 0 2px;border:1px solid var(--gold);align-self:flex-start}.fsw button{border:0;background:transparent;padding:7px 12px;font:500 .62rem var(--sans);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;color:var(--mut);transition:all .3s}.fsw button[aria-pressed=true]{background:var(--ol);color:#fff}
+.fnote{margin:10px 0 2px;font:500 .62rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.inq{margin-top:12px;border:1px dashed var(--ol);background:transparent;padding:9px 14px;font:500 .64rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ol);cursor:pointer;transition:all .3s;align-self:flex-start}.inq:hover{background:var(--ol);color:#fff;border-style:solid}
+.lbt .fsw{border-color:rgba(224,194,119,.5)}.lbt .fsw button{color:#c9ceb0}.lbt .fsw button[aria-pressed=true]{background:var(--saf);color:var(--ol2)}.lbt .inq{border-color:rgba(224,194,119,.6);color:var(--saf)}.lbt .inq:hover{background:var(--saf);color:var(--ol2)}.lbt .fnote{color:var(--gl)}
+.stb{padding:14px 16px;border-left:3px solid var(--coral);background:rgba(255,255,255,.06)}.stb b{display:block;font:500 .66rem var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#f3a58a;margin-bottom:6px}
+.card.fv .mat{background:linear-gradient(135deg,#8a6238,#3a2712 50%,#7a5530);box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--gold),0 30px 46px -22px rgba(58,39,18,.8)}.card.fv .pp{padding:28px;background:#fffdf6;box-shadow:inset 0 0 14px rgba(0,0,0,.3)}
+.ff{display:flex;flex-wrap:wrap;gap:14px 30px;justify-content:center;margin:-22px 0 36px}.fg2{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.fgl{font:500 .64rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-right:4px}
+.ff button{border:1px solid rgba(74,93,42,.45);background:transparent;padding:7px 14px;font:500 .64rem var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;color:var(--ol);display:inline-flex;gap:7px;align-items:center;transition:all .3s}.ff button i{width:11px;height:11px;border-radius:50%;display:block;box-shadow:0 0 0 1px rgba(0,0,0,.2)}.ff button:hover{background:var(--saf);border-color:var(--saf);color:var(--ol2)}.ff button[aria-pressed=true]{background:var(--ol);border-color:var(--ol);color:#fff}.ff .rs{border-style:dashed}
+.emp{grid-column:1/-1;text-align:center;color:var(--mut);padding:50px 0;font-size:1.1rem}
+#iq{width:min(560px,94%);margin:auto}.iqs{margin:0 0 6px;color:var(--mut)}.iqc{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.dlv{background:radial-gradient(40vw 30vw at 100% 0,rgba(159,208,238,.4),transparent 62%),radial-gradient(40vw 30vw at 0 100%,rgba(227,235,203,.9),transparent 62%),var(--cream)}
+.sts{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;position:relative;max-width:1100px;margin:0 auto}.sts::before{content:"";position:absolute;top:56px;left:17%;right:17%;border-top:2px dashed var(--gold)}
+.stp{position:relative;text-align:center;padding:0 10px}.stp .ci{width:112px;height:112px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;box-shadow:0 0 0 6px var(--cream),0 0 0 7px var(--gold),0 22px 30px -14px var(--c);transition:transform .6s var(--e)}.stp:hover .ci{transform:translateY(-6px) rotate(-4deg)}
+.ci svg{width:52px;height:52px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.stp .nn{font:400 1.7rem var(--scr);color:var(--coral)}.stp h3{font-size:1.9rem;color:var(--ol2);margin:2px 0 8px}.stp p{margin:0;color:var(--mut)}
+.prs{max-width:920px;margin:0 auto}.pi{display:grid;grid-template-columns:210px 1fr;gap:34px;padding:30px 0;border-top:1px dashed var(--gold);align-items:baseline}.pi:last-child{border-bottom:1px dashed var(--gold)}
+.po2{font:500 .7rem var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}.pi .dt{display:block;font:400 1.6rem var(--scr);color:var(--coral);letter-spacing:0;text-transform:none;margin-top:4px}.pi h3{font-size:2rem;color:var(--ol2);margin:0 0 6px}.pi p{margin:0;color:var(--mut)}
+.vcb{background:radial-gradient(40vw 30vw at 0 20%,rgba(159,208,238,.4),transparent 62%),radial-gradient(40vw 30vw at 100% 80%,rgba(240,180,41,.3),transparent 62%),var(--cream)}
+.vg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5vw;align-items:start}.vg fieldset{border:0;padding:0;margin:0 0 24px}.vg legend{font:400 1.8rem var(--scr);color:var(--coral);margin-bottom:10px;padding:0}
+.vcard{position:sticky;top:110px;padding:46px 40px 34px;text-align:center;background:linear-gradient(135deg,#fffaf0,#f3ead2);transform:rotate(1.2deg);box-shadow:0 30px 50px -24px rgba(43,57,25,.5),inset 0 0 0 6px #fffaf0,inset 0 0 0 7px var(--gold),inset 0 0 0 11px #fffaf0,inset 0 0 0 12px rgba(176,138,62,.5)}
+.vcard small{display:block;font:500 .62rem var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}.vcard h3{font:500 2.4rem var(--serif);color:var(--ol2);margin:6px 0}.vam{font:600 clamp(3.4rem,6vw,5rem)/1 var(--serif);color:var(--coral)}.vto{font:400 1.8rem var(--scr);color:var(--ol2);margin:8px 0 4px}.vms{min-height:1.4em;color:var(--mut);font-style:italic;margin:0}
+.vft{display:flex;justify-content:space-between;align-items:center;margin-top:20px;color:var(--mut)}.vseal{width:64px;height:64px;border-radius:50%;background:#c8452e;color:#f3d9a0;display:grid;place-items:center;font:600 1.5rem var(--serif);box-shadow:0 0 0 3px #fffaf0,0 0 0 4px var(--gold);transform:rotate(-10deg)}
+.faq{background:radial-gradient(40vw 30vw at 100% 10%,rgba(232,134,155,.3),transparent 62%),var(--cream)}.fq{max-width:860px;margin:0 auto;display:grid;gap:12px}
+.fq details{background:var(--paper);box-shadow:inset 0 0 0 1px var(--gold);padding:0 26px}.fq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font:500 1.5rem var(--serif);color:var(--ol2)}.fq summary::-webkit-details-marker{display:none}
+.fq summary::after{content:"+";font:300 2rem/1 var(--sans);color:var(--coral);transition:transform .3s}.fq details[open] summary::after{transform:rotate(45deg)}.fq details p{margin:0 0 22px;color:var(--mut)}.fq h4{font:400 1.8rem var(--scr);color:var(--coral);margin:18px 0 0}
+@media(max-width:900px){.sts,.vg{grid-template-columns:1fr}.sts::before{display:none}.pi{grid-template-columns:1fr;gap:8px}.vcard{position:relative;top:0}.lbi .zm img{max-height:calc(50dvh - 90px)}.lbi .zm.fm{padding:20px;border-width:12px}}
 </style>
 </head>
 <body>
@@ -280,7 +307,7 @@ body.promo .hd{top:40px}body.promo .hw{padding-top:170px}
 <div class="ov" id="ov" aria-hidden="true">
   <span class="dc d-bl" data-d="c" data-s="9" data-sp="0"></span><span class="dc d-tr" data-d="c" data-s="4" data-sp="0"></span>
   <div class="ovh"><span class="logo">Marc Gallery</span><button class="ovx" id="ovx" aria-label="Затвори менюто">×</button></div>
-  <nav aria-label="Основно меню"><a href="#aktsia" data-n="01">Празнична акция</a><a href="#galeria" data-n="02">Галерия</a><a href="#izbrani" data-n="03">Избрани творби</a><a href="#kurator" data-n="04">Бележка на куратора</a><a href="#stena" data-n="05">Пробна за стена</a><a href="#poruchka" data-n="06">Поръчка по избор</a><a href="#sertifikat" data-n="07">Сертификат</a><a href="#vip" data-n="08">VIP списък</a><a href="#izlozhbi" data-n="09">Изложби</a><a href="#nagradi" data-n="10">Награди</a><a href="#za-mene" data-n="11">За мен</a><a href="#kontakt" data-n="12">Контакт</a></nav>
+  <nav aria-label="Основно меню"><a href="#aktsia" data-n="01">Празнична акция</a><a href="#galeria" data-n="02">Галерия</a><a href="#izbrani" data-n="03">Избрани творби</a><a href="#kurator" data-n="04">Бележка на куратора</a><a href="#stena" data-n="05">Пробна за стена</a><a href="#poruchka" data-n="06">Поръчка по избор</a><a href="#sertifikat" data-n="07">Сертификат</a><a href="#dostavka" data-n="08">Доставка</a><a href="#vip" data-n="09">VIP списък</a><a href="#izlozhbi" data-n="10">Изложби</a><a href="#nagradi" data-n="11">Награди</a><a href="#presa" data-n="12">Преса</a><a href="#za-mene" data-n="13">За мен</a><a href="#vaucher" data-n="14">Подаръчен ваучер</a><a href="#faq" data-n="15">Въпроси</a><a href="#kontakt" data-n="16">Контакт</a></nav>
   <div class="ovf"><span>Велико Търново · Barcelona</span><a href="mailto:mark.kurdzhiev2013@gmail.com">mark.kurdzhiev2013@gmail.com</a><a href="https://www.instagram.com/mcarte_/" target="_blank" rel="noopener">@mcarte_</a></div>
 </div>
 
@@ -357,6 +384,7 @@ body.promo .hd{top:40px}body.promo .hw{padding-top:170px}
         <p class="sub rv">Акварели върху хартия. Кликни върху картина, за да я разгледаш в детайли на цял екран и да я добавиш в количката.</p>
       </div>
       <div class="fl rv" id="fl"></div>
+      <div class="ff rv" id="ff"></div>
       <div class="leg rv"><span class="bd available">Налична</span><span class="bd reserved">Резервирана</span><span class="bd private">Частна колекция</span><span class="bd sold">Продадена</span></div>
       <div class="grid" id="grid"></div>
       <p class="note rv cf">Колекцията расте — до 40 оригинални творби. Всяка се изпраща опакована и защитена, със сертификат за автентичност.</p>
@@ -470,6 +498,17 @@ body.promo .hd{top:40px}body.promo .hw{padding-top:170px}
     </div></div>
   </section>
 
+  <section class="band dlv" id="dostavka">
+    <div class="sec">
+      <div class="sh"><p class="sc rv">Packaging &amp; Delivery</p><h2 class="rv">Как пристига <em>твоята картина</em></h2><div class="dv rv"><span class="m" data-d="s" data-s="17"></span><b>◆</b><span class="m mir" data-d="s" data-s="18"></span></div></div>
+      <div class="sts">
+        <div class="stp rv" style="--c:var(--coral)"><div class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5V8zM3 8l9 5 9-5M12 13v8"/></svg></div><div class="nn">Стъпка 1</div><h3>Защитна опаковка</h3><p>Всяка творба се опакова внимателно със защитни материали, така че хартията и рамката да стигнат невредими.</p></div>
+        <div class="stp rv" style="--c:var(--ol)"><div class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3zM8.5 12l2.5 2.5 4.5-5"/></svg></div><div class="nn">Стъпка 2</div><h3>Застрахована доставка</h3><p>Пратката пътува застрахована, а при получаване можеш да я прегледаш, преди да я приемеш.</p></div>
+        <div class="stp rv" style="--c:#c8901b"><div class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M9 13l-2 8 5-3 5 3-2-8"/></svg></div><div class="nn">Стъпка 3</div><h3>Сертификат за автентичност</h3><p>В пратката е включен ръчно подписаният от Marc K. сертификат с уникален сериен номер и печат.</p></div>
+      </div>
+    </div>
+  </section>
+
   <section class="band vip" id="vip">
     <div class="scal t"></div>
     <span class="dc d-bl" data-d="c" data-s="19"></span><span class="dc d-tr" data-d="c" data-s="20"></span>
@@ -499,7 +538,10 @@ body.promo .hd{top:40px}body.promo .hw{padding-top:170px}
         <div class="ti rv" style="--c:var(--coral)"><div class="d">Декември 2025</div><div class="med"><i><svg style="color:var(--coral)"><use href="#blm"/></svg></i></div><div class="cd cf"><h3>100 Artists of Europe</h3><p class="pl">Culturale Lab</p><p>Включване в проекта „100 артисти на Европа“ на Culturale Lab.</p><span class="tag">Международно</span></div></div>
         <div class="ti r rv" style="--c:#4f8fb8"><div class="d">Януари – Февруари 2026</div><div class="med"><i><svg style="color:#4f8fb8"><use href="#blm"/></svg></i></div><div class="cd cf"><h3>Да вървим напред</h3><p class="pl">Галерия „Паспарту“, Велико Търново</p><p>Съвместна изложба с Дона Георгиева (Дони) — среща между опита и младостта. Откриване: 16 януари, 18:30 ч.</p><span class="tag">Съвместна изложба</span></div></div>
         <div class="ti rv" style="--c:#c8901b"><div class="d">Август – Септември 2026</div><div class="med"><i><svg style="color:#e9a521"><use href="#blm"/></svg></i></div><div class="cd cf"><h3>Слънчеви мигове</h3><p class="pl">Галерия „Паспарту“, Велико Търново</p><p>Самостоятелна изложба с акварелни творби на Марк Курджиев.</p><span class="tag">Самостоятелна изложба</span></div></div>
-        <div class="ti r rv" style="--c:var(--ol)"><div class="d">Отличие</div><div class="med"><i><svg style="color:#6b8a3a"><use href="#blm"/></svg></i></div><div class="cd cf"><h3>3-то място</h3><p class="pl">Национален ученически конкурс за изобразително изкуство</p><p>Трето място в национален конкурс за изобразително изкуство.</p><span class="tag">Национално</span></div></div>
+        <div class="ti r rv" style="--c:var(--plum)"><div class="d">Края на декември 2026</div><div class="med"><i><svg style="color:#7a3b5c"><use href="#blm"/></svg></i></div><div class="cd cf"><h3>Съвместна изложба</h3><p class="pl">Голяма група — професионални художници и любители на изкуството</p><p>Участие в голяма съвместна изложба, в която се срещат професионални художници и любители на изкуството.</p><p class="en">Joint Exhibition (Large Group — Professional Artists &amp; Art Lovers) · Late December 2026</p><span class="tag">Предстои</span></div></div>
+        <div class="ti rv" style="--c:#4f8fb8"><div class="d">Януари 2027</div><div class="med"><i><svg style="color:#4f8fb8"><use href="#blm"/></svg></i></div><div class="cd cf"><h3>Съвместна изложба с учител и деца</h3><p class="pl">Галерия „Паспарту“, Велико Търново</p><p>Съвместна изложба с учител и деца в галерия „Паспарту“.</p><p class="en">Joint Exhibition with a Teacher and Children · Passepartout Gallery, Veliko Tarnovo</p><span class="tag">Предстои</span></div></div>
+        <div class="ti r rv" style="--c:#c8901b"><div class="d">5 – 11 февруари 2027</div><div class="med"><i><svg style="color:#e9a521"><use href="#blm"/></svg></i></div><div class="cd cf"><h3>Съвместна изложба (участие) в Лондон</h3><p class="pl">Галерия Espacio · 159 Bethnal Green Road, Лондон E2 7DG</p><p>Участие в съвместна изложба в галерия Espacio, Лондон.</p><p class="en">Joint Exhibition (Participation) in London · Espacio Gallery · 5–11 February 2027</p><span class="tag">Международно · Предстои</span></div></div>
+        <div class="ti rv" style="--c:var(--ol)"><div class="d">Отличие</div><div class="med"><i><svg style="color:#6b8a3a"><use href="#blm"/></svg></i></div><div class="cd cf"><h3>3-то място</h3><p class="pl">Национален ученически конкурс за изобразително изкуство</p><p>Трето място в национален конкурс за изобразително изкуство.</p><span class="tag">Национално</span></div></div>
       </div>
     </div>
   </section>
@@ -523,6 +565,13 @@ body.promo .hd{top:40px}body.promo .hw{padding-top:170px}
     <div class="scal"></div>
   </section>
 
+  <section class="band prb" id="presa">
+    <div class="sec">
+      <div class="sh"><p class="sc rv">Press &amp; Media</p><h2 class="rv">Пресата <em>за мен</em></h2><div class="dv rv"><span class="m" data-d="s" data-s="19"></span><b>◆</b><span class="m mir" data-d="s" data-s="20"></span></div></div>
+      <div class="prs" id="pressL"></div>
+    </div>
+  </section>
+
   <section class="band abs" id="za-mene">
     <span class="dc d-tr" data-d="c" data-s="12"></span><span class="dc d-bl" data-d="c" data-s="13"></span>
     <div class="sec"><div class="ab">
@@ -538,6 +587,33 @@ body.promo .hd{top:40px}body.promo .hw{padding-top:170px}
       </div>
     </div></div>
   </section>
+
+  <section class="band vcb" id="vaucher">
+    <span class="dc d-tr" data-d="c" data-s="25" style="opacity:.8"></span>
+    <div class="sec">
+      <div class="sh"><p class="sc rv">Подарък за ценители</p><h2 class="rv">Подаръчен <em>ваучер</em></h2><div class="dv rv"><span class="m" data-d="s" data-s="21"></span><b>◆</b><span class="m mir" data-d="s" data-s="22"></span></div><p class="sub rv">Подари изкуство — цифров или печатен ваучер за сума по избор, която получателят може да използва за творба от Marc Gallery.</p></div>
+      <div class="vg">
+        <div class="rv">
+          <fieldset><legend>Сума</legend><div class="chp" id="vc_amt"></div><label class="lb2" for="vcCustom">Друга сума (€)</label><input class="fld" id="vcCustom" type="number" min="20" step="5" placeholder="напр. 120" inputmode="numeric"></fieldset>
+          <fieldset><legend>Вид</legend><div class="chp"><label class="opt"><input type="radio" name="vc_type" value="digital" checked><span>Цифров (по имейл)</span></label><label class="opt"><input type="radio" name="vc_type" value="print"><span>Печатен (по пощата)</span></label></div></fieldset>
+          <label class="lb2" for="vcName">За кого е подаръкът</label><input class="fld" id="vcName" type="text" placeholder="Име на получателя">
+          <label class="lb2" for="vcMsg">Послание (по избор)</label><textarea class="fld" id="vcMsg" rows="3" maxlength="140" placeholder="Кратко пожелание"></textarea>
+          <div id="vcAddrW" hidden><label class="lb2" for="vcAddr">Адрес за доставка на печатния ваучер</label><textarea class="fld" id="vcAddr" rows="2"></textarea></div>
+          <label class="lb2" for="vcEmail">Твоят имейл</label><input class="fld" id="vcEmail" type="email" autocomplete="email" placeholder="ime@primer.com">
+          <p class="err" id="vcErr"></p><button class="btn" id="vcSend">Поръчай ваучера</button><p class="mut small" id="vcOut"></p>
+          <p class="fine">След заявката ще получиш имейл с данни за плащане и условията на ваучера.</p>
+        </div>
+        <div class="vcard cf rv" id="vcPrev"><small>Marc Gallery · Gift Voucher</small><h3>Подаръчен ваучер</h3><div class="vam" id="vAm">100 €</div><p class="vto" id="vTo">За: ________</p><p class="vms" id="vMs"></p><div class="vft"><span id="vTy">Цифров ваучер</span><div class="vseal">MG</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band faq" id="faq">
+    <div class="sec">
+      <div class="sh"><p class="sc rv">Въпроси и отговори</p><h2 class="rv">Често задавани <em>въпроси</em></h2><div class="dv rv"><span class="m" data-d="s" data-s="23"></span><b>◆</b><span class="m mir" data-d="s" data-s="24"></span></div></div>
+      <div class="fq rv" id="faqL"></div>
+    </div>
+  </section>
 </main>
 
 <footer id="kontakt">
@@ -546,7 +622,7 @@ body.promo .hd{top:40px}body.promo .hw{padding-top:170px}
   <div class="fw">
     <div class="fg">
       <div><div class="fb">Marc Gallery</div><p>Авторско изкуство и акварели от Марк Курджиев.</p><p>Mark Art · Mark Watercolor</p><p>Велико Търново / Barcelona</p></div>
-      <div><h4>Навигация</h4><ul><li><a href="#aktsia">Празнична акция</a></li><li><a href="#galeria">Галерия</a></li><li><a href="#izbrani">Избрани творби</a></li><li><a href="#kurator">Бележка на куратора</a></li><li><a href="#stena">Пробна за стена</a></li><li><a href="#poruchka">Поръчка по избор</a></li><li><a href="#sertifikat">Сертификат</a></li><li><a href="#vip">VIP списък</a></li><li><a href="#izlozhbi">Изложби</a></li><li><a href="#nagradi">Награди</a></li><li><a href="#za-mene">За мен</a></li><li><a href="#" id="fcart">Моята количка</a></li></ul></div>
+      <div><h4>Навигация</h4><ul><li><a href="#aktsia">Празнична акция</a></li><li><a href="#galeria">Галерия</a></li><li><a href="#izbrani">Избрани творби</a></li><li><a href="#kurator">Бележка на куратора</a></li><li><a href="#stena">Пробна за стена</a></li><li><a href="#poruchka">Поръчка по избор</a></li><li><a href="#sertifikat">Сертификат</a></li><li><a href="#dostavka">Доставка</a></li><li><a href="#vip">VIP списък</a></li><li><a href="#presa">Преса</a></li><li><a href="#vaucher">Подаръчен ваучер</a></li><li><a href="#faq">Въпроси</a></li><li><a href="#izlozhbi">Изложби</a></li><li><a href="#nagradi">Награди</a></li><li><a href="#za-mene">За мен</a></li><li><a href="#" id="fcart">Моята количка</a></li></ul></div>
       <div><h4>За мен</h4><p>Млад акварелист и моден илюстратор. 2 успешни изложби, мои картини има в Испания и Франция.</p><p><a href="#za-mene">Прочети повече</a></p></div>
       <div><h4>Информация</h4><p>Имейл и контакт: <a id="fmail"></a></p><p>DM: пиши ми в Instagram <a href="https://www.instagram.com/mcarte_/" target="_blank" rel="noopener">@mcarte_</a></p><p>Сайт: <a href="https://marcgallery.eu">marcgallery.eu</a></p><p>Поръчки и картини по поръчка — пиши ми в Instagram или Facebook.</p><p class="fc">Всяка картина върви със сертификат за автентичност.</p></div>
     </div>
@@ -556,7 +632,7 @@ body.promo .hd{top:40px}body.promo .hw{padding-top:170px}
 </footer>
 
 <dialog id="lb" aria-label="Преглед на творба">
-  <div class="lbi"><button class="lx" id="lbX" aria-label="Затвори">×</button><button class="nv p" id="lbP" aria-label="Предишна">‹</button><img id="lbImg" alt=""><button class="nv n" id="lbN" aria-label="Следваща">›</button></div>
+  <div class="lbi"><button class="lx" id="lbX" aria-label="Затвори">×</button><button class="nv p" id="lbP" aria-label="Предишна">‹</button><div class="zm" id="zm"><img id="lbImg" alt=""></div><p class="zh">Кликни върху картината за лупа — щрихи и текстура</p><button class="nv n" id="lbN" aria-label="Следваща">›</button></div>
   <div class="lbt" id="lbT"></div>
 </dialog>
 <dialog id="od" aria-label="Количка и поръчка"><div class="odb">
@@ -573,6 +649,14 @@ body.promo .hd{top:40px}body.promo .hw{padding-top:170px}
     </div></div>
   <div id="oDone" hidden></div>
 </div></dialog>
+<dialog id="iq" aria-label="Запитване за картина"><div class="odb">
+  <button class="ox" id="iqX" aria-label="Затвори">×</button>
+  <h3>Запитване за картина</h3><p class="iqs" id="iqSum"></p>
+  <label class="lb2" for="iqEmail">Твоят имейл</label><input class="fld" id="iqEmail" type="email" autocomplete="email" placeholder="ime@primer.com">
+  <label class="lb2" for="iqText">Съобщение</label><textarea class="fld" id="iqText" rows="4"></textarea>
+  <p class="err" id="iqErr"></p><p style="margin:14px 0 0"><button class="btn" id="iqSend">Изпрати запитването</button></p>
+  <div class="iqc" id="iqCh"></div><p class="mut small" id="iqMsg"></p>
+</div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -583,6 +667,7 @@ const SITE = {
   currency: "€",
   email: "mark.kurdzhiev2013@gmail.com",   // контакт и получаване на поръчки
   whatsapp: "",        // номер с кода на държавата, само цифри (напр. "359888123456"); празно = не се показва
+  viber: "",           // Viber номер с кода на държавата, само цифри (напр. "359888123456"); празно = не се показва
   revolutLink: "",     // напр. "https://revolut.me/твоето_име" — бутон „Плати с Revolut“
   orderEndpoint: "",   // адрес, който приема поръчките автоматично; празно = поръчката се праща по имейл
   about: [
@@ -611,23 +696,23 @@ const SITE = {
    type: landscape | nature | stilllife | fantasy. Решетката е готова за до 40 творби.            */
 const CATS = {all:"Всички", landscape:"Пейзажи", nature:"Цветя и природа", stilllife:"Натюрморти", fantasy:"Фантазия"};
 const ARTS = [
-  {id:17,title:"Октомврийска тишина",                type:"stilllife", price:140, note:"Арката рамкира есенния натюрморт като прозорец към небето — тиквите и цветята са подредени в тишина, а светлината пада върху плочите като последно топло напомняне за лятото."},
-  {id:1, title:"Залез над залива",                   type:"landscape", price:160, note:"Небето гори в корал и охра, докато две лодки почиват в заливчето. Контрастът между топлите облаци и студените им сенки е сърцето на композицията."},
-  {id:2, title:"Дарове на есента",                   type:"nature",    price:150, sold:true},
-  {id:3, title:"Ирисова светлина",                   type:"nature",    price:140, note:"Една единствена пурпурна глава на ирис, очертана с тънка линия и оставена да плува в нежно размит фон — портрет на цвете, а не просто изображение."},
-  {id:4, title:"Памукова светлина",                  type:"nature",    price:130},
-  {id:5, title:"Ефир",                               type:"nature",    price:140},
-  {id:6, title:"Танцът на медузите",                 type:"nature",    price:170, sold:true},
-  {id:7, title:"Преплетени мелодии в охри и пурпур", type:"nature",    price:120},
-  {id:8, title:"Тиквени цветове",                    type:"nature",    price:120},
-  {id:9, title:"В света на приказките",              type:"fantasy",   price:160, size:"60 × 45 см", tech:"Смесена техника"},
-  {id:10,title:"Тиха улица",                         type:"landscape", price:140},
-  {id:11,title:"Дарове на есента",                   type:"stilllife", price:120, size:"35 × 45 см"},
-  {id:12,title:"Ориенталска сиеста",                 type:"stilllife", price:130, size:"40 × 43 см"},
-  {id:13,title:"Светлината над манастира",           type:"landscape", price:150, size:"45 × 63 см"},
-  {id:14,title:"Синият прозорец",                    type:"landscape", price:110},
-  {id:15,title:"Чайник и цветя",                     type:"stilllife", price:150},
-  {id:16,title:"Тоскански нюанси",                   type:"landscape", price:130, size:"46 × 40 см"}
+  {id:17,title:"Октомврийска тишина",                type:"stilllife", price:140, note:"Арката рамкира есенния натюрморт като прозорец към небето — тиквите и цветята са подредени в тишина, а светлината пада върху плочите като последно топло напомняне за лятото.", story:"Арка, през която се вижда небето, и букет, подреден до тикви на слънчева маса. Картината е за тихия миг на есента — топла, спокойна и светла.", col:["blue","yellow"]},
+  {id:1, title:"Залез над залива",                   type:"landscape", price:160, note:"Небето гори в корал и охра, докато две лодки почиват в заливчето. Контрастът между топлите облаци и студените им сенки е сърцето на композицията.", story:"Небето се разпалва в корал и охра, докато лодките чакат нощта на брега. Картината е за онзи миг, в който денят си тръгва, а топлината остава.", col:["warm","blue"]},
+  {id:2, title:"Дарове на есента",                   type:"nature",    price:150, sold:true, story:"Мъх, гъби и червени плодове — есента, събрана на едно място. Картината носи топлината и богатството на сезона.", col:["green","warm"]},
+  {id:3, title:"Ирисова светлина",                   type:"nature",    price:140, note:"Една единствена пурпурна глава на ирис, очертана с тънка линия и оставена да плува в нежно размит фон — портрет на цвете, а не просто изображение.", story:"Един ирис, уловен в пълния си разцвет. Тънката линия и меките преливания на цвета го карат почти да свети.", col:["purple"]},
+  {id:4, title:"Памукова светлина",                  type:"nature",    price:130, story:"Памуковото цвете като символ на нежност и простота. Топлите охри около него създават усещане за тих следобед.", col:["neutral"]},
+  {id:5, title:"Ефир",                               type:"nature",    price:140, story:"Цветът плава в синьо небе — леко и безтегловно. Картината е покана да забравиш за миг земната тежест.", col:["blue","warm"]},
+  {id:6, title:"Танцът на медузите",                 type:"nature",    price:170, sold:true, story:"Две медузи се носят в дълбоко синьо, докато светлината пробива водата отгоре. Картината търси тишината и движението на морските дълбини.", col:["blue"]},
+  {id:7, title:"Преплетени мелодии в охри и пурпур", type:"nature",    price:120, story:"Свободни щрихи и преплетени форми — като мелодии, които се наслагват една върху друга. Охрата и пурпурът водят диалог върху белия лист.", col:["neutral","yellow"]},
+  {id:8, title:"Тиквени цветове",                    type:"nature",    price:120, story:"Ярки жълти и оранжеви цветове, уловени с бързи, жизнени щрихи. Скица, която пази топлината на лятото.", col:["yellow","green"]},
+  {id:9, title:"В света на приказките",              type:"fantasy",   price:160, size:"60 × 45 см", tech:"Смесена техника", story:"Котка, заек, чаши и часовници се събират в един приказен свят. Картината е игра на въображението, в която акварелът среща пастела.", col:["green","blue"], framed:true},
+  {id:10,title:"Тиха улица",                         type:"landscape", price:140, story:"Къща, бор и птица в ъгъла — кът, в който времето сякаш спира. Картината е за тишината на малките места.", col:["green","purple"], framed:true},
+  {id:11,title:"Дарове на есента",                   type:"stilllife", price:120, size:"35 × 45 см", story:"Букет, плодове и кошници върху една маса — есента на трапезата. Топлите цветове носят уют и усещане за изобилие.", col:["yellow","warm"], framed:true},
+  {id:12,title:"Ориенталска сиеста",                 type:"stilllife", price:130, size:"40 × 43 см", story:"Голяма синя чиния, кана и плодове — ориенталска трапеза, оставена за следобедна почивка. Орнаментите и топлите тонове разказват за далечни места.", col:["yellow","blue"], framed:true},
+  {id:13,title:"Светлината над манастира",           type:"landscape", price:150, size:"45 × 63 см", story:"Бели стени, синя камбанария и слънце, което залива двора. Картината е за спокойствието и светлината на едно свято място.", col:["green","yellow"], framed:true},
+  {id:14,title:"Синият прозорец",                    type:"landscape", price:110, story:"Отворени сини капаци и цветя, които се преливат по стената. Картината е за слънчевия миг, в който прозорецът кани лятото вътре.", col:["blue","yellow"], framed:true},
+  {id:15,title:"Чайник и цветя",                     type:"stilllife", price:150, story:"Чайник, ваза и букет пред синя драперия — тиха домашна сцена. Цветовете са подбрани да създават чувство за уют.", col:["blue","warm"], framed:true},
+  {id:16,title:"Тоскански нюанси",                   type:"landscape", price:130, size:"46 × 40 см", story:"Топла фасада, зелена врата и саксии с цветя в слънчев двор. Картината носи усещане за ленив летен ден.", col:["warm","blue"], framed:true}
 ];
 /* ============================================================================ */
 /* ===== празнична кампания, статуси, цени ===== */
@@ -636,6 +721,14 @@ const PON = (Date.now() >= new Date(PROMO.from + "T00:00:00") && Date.now() <= n
 const ST = {available:"Налична", reserved:"Резервирана", private:"Частна колекция", sold:"Продадена"};   // статус на творбата: status:"reserved" | "private" | sold:true
 const normArts = () => ARTS.forEach(a => { a.st = a.sold ? "sold" : (a.status || "available"); a.buy = a.st === "available"; });
 normArts();
+const FRAME_DEFAULT = 40;   // цена (€) за дървена рамка с паспарту — за конкретна творба: frame:NN в списъка ARTS; framed:true = вече се продава в рамка
+const fadd = a => a.framed ? 0 : (a.frame != null ? a.frame : FRAME_DEFAULT);
+const unit = (a, o) => a.price + (o === 2 ? fadd(a) : 0);
+const fswHTML = a => a.framed ? '<p class="fnote">Продава се в рамка</p>' : `<div class="fsw" role="group" aria-label="Рамка и паспарту"><button data-f="1" aria-pressed="${a.fr !== 2}">Без рамка</button><button data-f="2" aria-pressed="${a.fr === 2}">В рамка +${fadd(a)} €</button></div>`;
+const FS = {med:"all", av:"all", col:"all"};
+const MEDS = {all:"Всички", water:"Акварел", oil:"Масло / акрил"};
+const AVS = {all:"Всички", available:"Налични", sold:"Продадени", reserved:"Резервирани", private:"Частна колекция"};
+const COLS = {all:["Всички",""], blue:["Сини","#4f8fb8"], green:["Зелени","#6b8a3a"], warm:["Топли","#e2603f"], yellow:["Жълти / охра","#e9a521"], purple:["Лилави / розови","#a24a8c"], neutral:["Земни","#a58e6f"]};
 const sale = a => PON ? Math.round(a.price * (100 - PROMO.pct)) / 100 : a.price;
 function calcCart(l){
   const rows = l.map(a => ({a, base:a.price, sale:sale(a)})).sort((x, y) => y.sale - x.sale);
@@ -643,7 +736,7 @@ function calcCart(l){
   rows.forEach((r, i) => { r.bd = (PON && i % 2 === 1) ? Math.round(r.sale * PROMO.bundlePct) / 100 : 0; r.final = Math.round((r.sale - r.bd) * 100) / 100; sub += r.base; promo += r.base - r.sale; bundle += r.bd; });
   return {rows, sub, promo, bundle, total: Math.round((sub - promo - bundle) * 100) / 100};
 }
-const pHTML = a => PON && a.buy ? `<s>${money(a.price)}</s> <b>${money(sale(a))}</b>` : money(a.price);
+const pHTML = a => { const p = unit(a, a.fr || 1); return PON && a.buy ? `<s>${money(p)}</s> <b>${money(Math.round(p * (100 - PROMO.pct)) / 100)}</b>` : money(p); };
 const priceTxt = a => a.st === "private" ? "Не се продава" : a.st === "sold" ? money(a.price) : pHTML(a);
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const money = n => n.toLocaleString("bg-BG", {minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2}) + " " + SITE.currency;
@@ -654,7 +747,7 @@ let cart = {}, filter = "all", cur = null;
 try { cart = JSON.parse(localStorage.getItem("mg-cart") || "{}"); } catch(e){}
 const save = () => { try { localStorage.setItem("mg-cart", JSON.stringify(cart)); } catch(e){} };
 let tt; const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 2600); };
-const vis = () => ARTS.filter(a => filter === "all" || a.type === filter);
+const vis = () => ARTS.filter(a => (filter === "all" || a.type === filter) && (FS.med === "all" || (a.medium || "water") === FS.med) && (FS.av === "all" || a.st === FS.av) && (FS.col === "all" || (a.col || []).includes(FS.col)));
 const imgOf = a => IMG[a.id];
 const GD = ["#1f4a40","#2f6a55","#3b7a62","#17332e","#5a9a76"], FD = ["#d34a3a","#e6a23c","#3a6db0","#a24a8c","#ecd28a"], G = ["#4a5d2a","#6b8a3a","#87a64f","#2f4a1e","#a3b872"], FL = ["#e2603f","#f0b429","#9fd0ee","#e8869b","#7a3b5c"], MC = ["#e2603f","#f0b429","#9fd0ee","#7a9a4a","#e8869b","#8a5a9c"];
 
@@ -678,11 +771,15 @@ function renderFilters(){
   $$("#fl button").forEach(b => b.onclick = () => { filter = b.dataset.k; renderFilters(); renderGrid(); });
 }
 function renderGrid(){
-  $("#grid").innerHTML = vis().map((a, i) => `<article class="card rv st-${a.st}${a.buy ? "" : " sold"}" style="--m:${MC[i % MC.length]}"><button class="mat" data-o="${a.id}" aria-label="Преглед: ${a.title}"><div class="pp"><div class="im"><img src="${imgOf(a)}" alt="${a.title}" loading="lazy"></div></div><span class="bd ${a.st}">${ST[a.st]}</span>${PON && a.buy ? `<span class="pt2">−${PROMO.pct}%</span>` : ""}<span class="vw">Преглед</span></button><div class="cb"><h3>${a.title}</h3><p class="mt">${tech(a)}${a.size ? " · " + a.size : ""}</p><div class="r2"><span class="pr">${priceTxt(a)}</span>${a.buy ? `<button class="lk" data-a="${a.id}">В количката</button>` : ""}</div></div></article>`).join("");
+  const L = vis();
+  $("#grid").innerHTML = L.length ? L.map((a, i) => `<article class="card rv st-${a.st}${a.buy ? "" : " sold"}${a.fr === 2 ? " fv" : ""}" data-id="${a.id}" style="--m:${MC[i % MC.length]}"><button class="mat" data-o="${a.id}" aria-label="Преглед: ${a.title}"><div class="pp"><div class="im"><img src="${imgOf(a)}" alt="${a.title}" loading="lazy"></div></div><span class="bd ${a.st}">${ST[a.st]}</span>${PON && a.buy ? `<span class="pt2">−${PROMO.pct}%</span>` : ""}<span class="vw">Преглед · лупа</span></button><div class="cb"><h3>${a.title}</h3><p class="mt">${tech(a)}${a.size ? " · " + a.size : ""}</p>${fswHTML(a)}<div class="r2"><span class="pr">${priceTxt(a)}</span>${a.buy ? `<button class="lk" data-a="${a.id}">В количката</button>` : ""}</div>${a.buy ? `<button class="inq" data-i="${a.id}">Запитване за картината</button>` : ""}</div></article>`).join("") : '<p class="emp">Все още няма творби по тези филтри — очаквайте скоро или изчисти филтрите.</p>';
+  renderFF();
   reveal($("#grid"));
 }
 document.addEventListener("click", e => {
   const o = e.target.closest("[data-o]"); if(o){ openLb(+o.dataset.o); return; }
+  const f = e.target.closest("[data-f]"); if(f){ const ho = f.closest("[data-id]"), x = ho && ARTS.find(z => z.id === +ho.dataset.id); if(x){ x.fr = +f.dataset.f; syncFr(x); } return; }
+  const q = e.target.closest("[data-i]"); if(q){ openInq(+q.dataset.i); return; }
   const a = e.target.closest("[data-a]"); if(a) add(+a.dataset.a);
 });
 function reveal(root){
@@ -693,10 +790,11 @@ function reveal(root){
 /* lightbox */
 function openLb(id){
   const a = ARTS.find(x => x.id === id); if(!a) return; cur = id;
-  $("#lbImg").src = imgOf(a); $("#lbImg").alt = a.title;
-  $("#lbT").innerHTML = `<p class="k">${CATS[a.type] || "Акварел"} · <span class="stx ${a.st}">${ST[a.st]}</span></p><h3>${a.title}</h3><dl><dt>Техника</dt><dd>${tech(a)}</dd>${a.size ? `<dt>Размер</dt><dd>${a.size}</dd>` : ""}<dt>Статус</dt><dd>${ST[a.st]}</dd><dt>Сертификат</dt><dd>Да — за автентичност</dd></dl>${a.note ? `<p class="cn2"><b>Бележка на куратора</b>${a.note}</p>` : ""}<p>${a.desc || DESC}</p><div class="buy"><span class="pr">${a.st === "sold" ? "<s>" + money(a.price) + "</s>" : priceTxt(a)}</span>${a.buy ? '<button class="btn" id="lbAdd">Добави в количката</button>' : `<span class="k" style="margin:0">${ST[a.st]}</span>`}</div>`;
+  const im = $("#lbImg"); im.src = imgOf(a); im.alt = a.title; im.style.transformOrigin = "50% 50%"; $("#zm").classList.remove("on"); $("#zm").classList.toggle("fm", a.fr === 2);
+  $("#lbT").dataset.id = a.id;
+  $("#lbT").innerHTML = `<p class="k">${CATS[a.type] || "Акварел"} · <span class="stx ${a.st}">${ST[a.st]}</span></p><h3>${a.title}</h3><dl><dt>Техника</dt><dd>${tech(a)}</dd>${a.size ? `<dt>Размер</dt><dd>${a.size}</dd>` : ""}<dt>Статус</dt><dd>${ST[a.st]}</dd><dt>Сертификат</dt><dd>Да — за автентичност</dd></dl>${fswHTML(a)}${a.note ? `<p class="cn2"><b>Бележка на куратора</b>${a.note}</p>` : ""}<p>${a.desc || DESC}</p>${a.story ? `<p class="stb"><b>История на картината</b>${a.story}</p>` : ""}<div class="buy"><span class="pr">${a.st === "sold" ? "<s>" + money(a.price) + "</s>" : priceTxt(a)}</span>${a.buy ? '<button class="btn" id="lbAdd">Добави в количката</button>' : `<span class="k" style="margin:0">${ST[a.st]}</span>`}</div>${a.buy ? `<button class="inq" data-i="${a.id}">Запитване за картината</button>` : ""}<button class="lk2" id="lbWall">Пробна за стена →</button>`;
   const b = $("#lbAdd"); if(b) b.onclick = () => { $("#lb").close(); add(a.id); };
-  $("#lbT").insertAdjacentHTML("beforeend", '<button class="lk2" id="lbWall">Пробна за стена →</button>'); $("#lbWall").onclick = () => { $("#lb").close(); tryWall(a.id); };
+  $("#lbWall").onclick = () => { $("#lb").close(); tryWall(a.id); };
   if(!$("#lb").open) $("#lb").showModal();
 }
 function step(d){ const l = vis(), i = l.findIndex(a => a.id === cur); openLb((i > -1 ? l[(i + d + l.length) % l.length] : ARTS[0]).id); }
@@ -704,8 +802,8 @@ $("#lbX").onclick = () => $("#lb").close(); $("#lbP").onclick = () => step(-1); 
 $("#lb").addEventListener("keydown", e => { if(e.key === "ArrowLeft") step(-1); if(e.key === "ArrowRight") step(1); });
 
 /* количка и поръчка */
-const items = () => Object.keys(cart).map(id => ARTS.find(a => a.id == id)).filter(a => a && a.buy);
-function add(id){ cart[id] = 1; save(); renderCart(); toast("Добавена в количката"); }
+const items = () => Object.keys(cart).map(id => { const a = ARTS.find(x => x.id == id); if(!a || !a.buy) return null; const o = cart[id] === 2 ? 2 : 1; return {...a, price:unit(a, o), title:a.title + (o === 2 ? " · в рамка" : "")}; }).filter(Boolean);
+function add(id){ cart[id] = (ARTS.find(x => x.id === id) || {}).fr === 2 ? 2 : 1; save(); renderCart(); toast("Добавена в количката"); }
 function renderCart(){ const n = items().length, c = $("#count"); c.textContent = n; c.hidden = !n; }
 function renderOrder(){
   const l = items(), c = calcCart(l);
@@ -851,6 +949,91 @@ if(PON){
 const FEAT = [17, 1, 3];
 $("#srows").innerHTML = FEAT.map(id => ARTS.find(x => x.id === id)).filter(Boolean).map((a, i) => `<article class="sr rv"><div class="srm"><button class="fr2" data-o="${a.id}" style="--m:${MC[i % MC.length]}" aria-label="Преглед: ${a.title}"><div class="pp"><div class="im"><img src="${imgOf(a)}" alt="${a.title}" loading="lazy"></div></div></button></div><div class="srt"><p class="k">[ 0${i + 1} ] · ${CATS[a.type] || "Акварел"}</p><h3>${a.title}</h3><div class="dl2"><span>${tech(a)}</span><span>${a.size || "Оригинал със сертификат"}</span><span class="stx ${a.st}">${ST[a.st]}</span></div><p class="cn3">${a.note || ""}</p><p class="pr2">${priceTxt(a)}</p><div class="srb"><button class="btn o" data-o="${a.id}">Цял екран</button>${a.buy ? `<button class="btn" data-a="${a.id}">Добави в количката</button>` : ""}</div></div></article>`).join("");
 reveal($("#srows"));
+/* ===== лупа, рамка, филтри, запитване, преса, въпроси, ваучер ===== */
+function syncFr(a){
+  $$(`[data-id="${a.id}"]`).forEach(c => { c.classList.toggle("fv", a.fr === 2); c.querySelectorAll(".fsw button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.f === (a.fr || 1))); const p = c.querySelector(".pr"); if(p) p.innerHTML = a.st === "sold" ? "<s>" + money(a.price) + "</s>" : priceTxt(a); });
+  if($("#lb").open && cur === a.id) $("#zm").classList.toggle("fm", a.fr === 2);
+}
+(function(){
+  const zm = $("#zm"), im = $("#lbImg");
+  const pos = e => { const r = zm.getBoundingClientRect(), t = e.touches ? e.touches[0] : e; im.style.transformOrigin = `${Math.min(100, Math.max(0, (t.clientX - r.left) / r.width * 100))}% ${Math.min(100, Math.max(0, (t.clientY - r.top) / r.height * 100))}%`; };
+  zm.addEventListener("click", e => { zm.classList.toggle("on"); pos(e); });
+  zm.addEventListener("mousemove", e => { if(zm.classList.contains("on")) pos(e); });
+  zm.addEventListener("touchmove", e => { if(zm.classList.contains("on")){ pos(e); e.preventDefault(); } }, {passive:false});
+})();
+function renderFF(){
+  const g = (key, label, obj, ok) => `<div class="fg2"><span class="fgl">${label}</span>${Object.entries(obj).filter(([k]) => !ok || ok(k)).map(([k, v]) => `<button data-ff="${key}:${k}" aria-pressed="${FS[key] === k}">${key === "col" ? (k === "all" ? v[0] : `<i style="background:${v[1]}"></i>${v[0]}`) : v}</button>`).join("")}</div>`;
+  const has = k => ARTS.some(a => a.st === k);
+  $("#ff").innerHTML = g("med", "Техника", MEDS) + g("av", "Наличност", AVS, k => k === "all" || k === "available" || k === "sold" || has(k)) + g("col", "Цвят", COLS) + `<div class="fg2"><span class="fgl">Показани: <b>${vis().length}</b> от ${ARTS.length}</span><button class="rs" data-ff="reset:1">Изчисти филтрите</button></div>`;
+}
+$("#ff").addEventListener("click", e => { const b = e.target.closest("[data-ff]"); if(!b) return; const [k, v] = b.dataset.ff.split(":"); if(k === "reset"){ FS.med = FS.av = FS.col = "all"; filter = "all"; renderFilters(); } else FS[k] = v; renderGrid(); });
+/* бързо запитване */
+function openInq(id){
+  const a = ARTS.find(x => x.id === id); if(!a) return;
+  const fr = a.fr === 2 ? " (в рамка с паспарту)" : "", sz = a.size ? "размер " + a.size : "размер по запитване";
+  $("#iq").dataset.id = id;
+  $("#iqSum").innerHTML = `<b>${a.title}</b>${fr} · ${tech(a)} · ${a.size || "размер — по запитване"}`;
+  $("#iqText").value = `Здравейте, интересувам се от картината „${a.title}“${fr} — ${sz}. Моля, свържете се с мен.`;
+  $("#iqErr").textContent = ""; $("#iqMsg").textContent = "";
+  const num = s => String(s || "").replace(/\D/g, "");
+  $("#iqCh").innerHTML = (num(SITE.whatsapp) ? '<button class="btn gh" data-ch="wa">WhatsApp</button>' : "") + (num(SITE.viber) ? '<button class="btn gh" data-ch="vb">Viber</button>' : "");
+  $$("#iqCh [data-ch]").forEach(b => b.onclick = async () => { const t = $("#iqText").value;
+    if(b.dataset.ch === "wa") window.open(`https://wa.me/${num(SITE.whatsapp)}?text=${encodeURIComponent(t)}`, "_blank", "noopener");
+    else { try { await navigator.clipboard.writeText(t); toast("Текстът е копиран — постави го във Viber"); } catch(e){} location.href = `viber://chat?number=%2B${num(SITE.viber)}`; } });
+  $("#iq").showModal();
+}
+$("#iqX").onclick = () => $("#iq").close(); $("#iq").addEventListener("click", e => { if(e.target === $("#iq")) $("#iq").close(); });
+$("#iqSend").onclick = async () => {
+  const em = $("#iqEmail").value.trim(), a = ARTS.find(x => x.id === +$("#iq").dataset.id); if(!a) return;
+  if(!okMail(em)){ $("#iqErr").textContent = "Въведи валиден имейл."; return; }
+  $("#iqErr").textContent = ""; $("#iqSend").disabled = true;
+  const text = `Запитване за картина\nКартина: ${a.title}${a.fr === 2 ? " (в рамка с паспарту)" : ""}\n${a.size ? "Размер: " + a.size : "Размер: по запитване"}\nЦена: ${money(unit(a, a.fr || 1))}\n\n${$("#iqText").value}\n\nИмейл: ${em}`;
+  const sent = await sendForm("inquiry", `Запитване за „${a.title}“ — Marc Gallery`, text, {email:em, id:a.id, title:a.title, size:a.size || ""});
+  $("#iqMsg").textContent = sent ? "Благодаря! Запитването е изпратено — ще ти отговоря на имейла." : "Отвори се имейл — изпрати го, за да стигне запитването до мен.";
+  setTimeout(() => { $("#iqSend").disabled = false; }, 3000);
+};
+/* преса — добавяй редове тук (по избор: url:"…") */
+const PRESS = [
+  {outlet:"Радио Велико Търново", title:"Интервю с Марк Курджиев", date:"", note:"Интервю с Марк Курджиев в ефира на Радио Велико Търново."},
+  {outlet:"Радио Велико Търново", title:"„Да вървим напред“ среща опита с младостта", date:"Януари 2026", note:"Отразяване на съвместната изложба на Марк и Дона Георгиева в галерия „Паспарту“."}
+];
+$("#pressL").innerHTML = PRESS.map(p => `<div class="pi rv"><div class="po2">${p.outlet}${p.date ? `<span class="dt">${p.date}</span>` : ""}</div><div><h3>${p.url ? `<a href="${p.url}" target="_blank" rel="noopener">${p.title}</a>` : p.title}</h3><p>${p.note}</p></div></div>`).join("");
+/* въпроси */
+const FAQ = [
+  ["Поръчки по избор", [
+    ["Колко време отнема картина по поръчка?", "Срокът зависи от техниката, размера и темата. Калкулаторът в секция „Картина по поръчка“ показва ориентировъчен срок — от около 5 дни за малка акварелна картина до около месец за масло в голям формат. Точният срок се потвърждава след разговор."],
+    ["Какви начини на плащане има?", "Можеш да платиш с Revolut или с наложен платеж — избираш във формата за поръчка."]]],
+  ["Грижа за картините", [
+    ["Как да се грижа за акварел?", "Пази го от директна слънчева светлина, влага и допир. Най-добре е в рамка със стъкло и паспарту, така че хартията да не докосва стъклото. Почиства се само рамката — никога с влажна кърпа върху хартията."],
+    ["Как да се грижа за маслена картина?", "Дръж я далеч от директно слънце, радиатори и влажни помещения. Прахът се отстранява с мека суха четка или чиста суха кърпа, без вода и почистващи препарати. Маслените бои съхнат бавно, затова в началото я пази от допир."],
+    ["Как да се грижа за акрилна картина?", "Акрилът понася влагата по-добре, но не обича силна жега и директно слънце. Почиства се с мека суха или леко влажна кърпа, без химикали."]]],
+  ["Доставка", [
+    ["Как се доставя в България?", "Изпращам с куриер, в защитна опаковка и със застраховка. При получаване можеш да прегледаш пратката. Цената и срокът зависят от размера и адреса и се уточняват при поръчка."],
+    ["Изпращате ли в чужбина?", "Да. Цената, срокът и евентуалните митнически документи се уточняват преди плащане. Пратката е застрахована и включва сертификат за автентичност."]]]
+];
+$("#faqL").innerHTML = FAQ.map(([g, qs]) => `<h4>${g}</h4>` + qs.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("")).join("");
+/* подаръчен ваучер */
+const VC = {amt:100, min:20};
+$("#vc_amt").innerHTML = [50, 100, 150, 200, 300].map(v => `<label class="opt"><input type="radio" name="vc_amt" value="${v}"${v === 100 ? " checked" : ""}><span>${money(v)}</span></label>`).join("");
+function vcPrev(){
+  const ty = document.querySelector("input[name=vc_type]:checked").value;
+  $("#vAm").textContent = money(VC.amt || 0); $("#vTo").textContent = "За: " + ($("#vcName").value.trim() || "________"); $("#vMs").textContent = $("#vcMsg").value.trim();
+  $("#vTy").textContent = ty === "print" ? "Печатен ваучер" : "Цифров ваучер"; $("#vcAddrW").hidden = ty !== "print";
+}
+$$("input[name=vc_amt]").forEach(r => r.onchange = () => { VC.amt = +r.value; $("#vcCustom").value = ""; vcPrev(); });
+$("#vcCustom").oninput = () => { const v = +$("#vcCustom").value; if(v > 0){ VC.amt = v; $$("input[name=vc_amt]").forEach(r => r.checked = false); } vcPrev(); };
+$$("input[name=vc_type]").forEach(r => r.onchange = vcPrev); $("#vcName").oninput = $("#vcMsg").oninput = vcPrev; vcPrev();
+$("#vcSend").onclick = async () => {
+  const em = $("#vcEmail").value.trim(), ty = document.querySelector("input[name=vc_type]:checked").value, ad = $("#vcAddr").value.trim();
+  if(!(VC.amt >= VC.min)){ $("#vcErr").textContent = `Минималната сума е ${money(VC.min)}.`; return; }
+  if(!okMail(em)){ $("#vcErr").textContent = "Въведи валиден имейл."; return; }
+  if(ty === "print" && !ad){ $("#vcErr").textContent = "Добави адрес за доставка на печатния ваучер."; return; }
+  $("#vcErr").textContent = ""; $("#vcSend").disabled = true;
+  const text = `Поръчка на подаръчен ваучер\nСума: ${money(VC.amt)}\nВид: ${ty === "print" ? "Печатен" : "Цифров"}\nЗа: ${$("#vcName").value.trim() || "—"}\nПослание: ${$("#vcMsg").value.trim() || "—"}${ty === "print" ? "\nАдрес: " + ad : ""}\nИмейл на купувача: ${em}`;
+  const sent = await sendForm("voucher", "Поръчка на подаръчен ваучер — Marc Gallery", text, {email:em, amount:VC.amt, type:ty});
+  $("#vcOut").textContent = sent ? "Благодаря! Заявката е изпратена — ще получиш имейл с данни за плащане." : "Отвори се имейл — изпрати го, за да завършим поръчката.";
+  setTimeout(() => { $("#vcSend").disabled = false; }, 3000);
+};
 renderWall();
 renderFilters(); renderGrid(); renderCart(); reveal();
 </script>
