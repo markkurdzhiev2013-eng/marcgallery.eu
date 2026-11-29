@@ -1040,12 +1040,19 @@ $("#vcSend").onclick = async () => {
 renderWall();
 renderFilters(); renderGrid(); renderCart(); reveal();
   openOrder = function(){
+  const phoneWrap = $("#oPhone") && ($("#oPhone").closest("label") || $("#oPhone"));
+  if(phoneWrap && !$("#oEmail")){
+    const emBox = document.createElement("label");
+    emBox.style.cssText = "display:block;margin:10px 0";
+    emBox.innerHTML = `<span style="display:block;font-size:.85rem;opacity:.85;margin-bottom:4px">Имейл</span><input id="oEmail" type="email" placeholder="ime@example.com" style="width:100%">`;
+    phoneWrap.parentNode.insertBefore(emBox, phoneWrap.nextSibling);
+  }
   const addr = $("#oAddr");
   if(addr && !$("#oShipBox")){
     const box = document.createElement("div");
     box.id = "oShipBox";
     box.style.margin = "10px 0";
-    box.innerHTML = `<div style="font-size:.85rem;opacity:.85;margin-bottom:6px">Куриер и доставка</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><label class="opt"><input type="radio" name="oCourier" value="Еконт" checked><span>Еконт</span></label><label class="opt"><input type="radio" name="oCourier" value="Спиди"><span>Спиди</span></label></div><div style="display:flex;gap:8px;flex-wrap:wrap"><label class="opt"><input type="radio" name="oDeliv" value="До офис / автомат" checked><span>До офис / автомат</span></label><label class="opt"><input type="radio" name="oDeliv" value="До личен адрес"><span>До адрес</span></label></div>`;
+    box.innerHTML = `<div style="font-size:.85rem;opacity:.85;margin-bottom:6px">Начин на доставка</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><label class="opt"><input type="radio" name="oCourier" value="Еконт" checked><span>Еконт</span></label><label class="opt"><input type="radio" name="oCourier" value="Спиди"><span>Спиди</span></label></div><div style="display:flex;gap:8px;flex-wrap:wrap"><label class="opt"><input type="radio" name="oDeliv" value="До офис / автомат" checked><span>До офис / автомат</span></label><label class="opt"><input type="radio" name="oDeliv" value="До личен адрес"><span>До адрес</span></label></div>`;
     const wrap = addr.closest("label") || addr;
     wrap.parentNode.insertBefore(box, wrap);
     addr.placeholder = "Град и име/адрес на офис или автомат";
@@ -1056,13 +1063,14 @@ renderFilters(); renderGrid(); renderCart(); reveal();
   $("#oForm").hidden = false;
   $("#oDone").hidden = true;
   $("#oErr").textContent = "";
+  $("#oSend").textContent = "ЗАВЪРШИ ПОРЪЧКАТА";
   $("#oSend").disabled = false;
   $("#od").showModal();
 };
 $("#openCart").onclick = openOrder;
 $("#fCart").onclick = e => { e.preventDefault(); openOrder(); };
 $("#oSend").onclick = async () => {
-  const n = $("#oName").value.trim(), ph = $("#oPhone").value.trim(), ad = $("#oAddr").value.trim();
+  const n = $("#oName").value.trim(), ph = $("#oPhone").value.trim(), em = ($("#oEmail") ? $("#oEmail").value.trim() : ""), ad = $("#oAddr").value.trim();
   const cour = (document.querySelector('input[name="oCourier"]:checked') || {value:"Еконт"}).value;
   const deliv = (document.querySelector('input[name="oDeliv"]:checked') || {value:"До офис / автомат"}).value;
   const payEl = document.querySelector('#oForm input[type="radio"]:not([name="oCourier"]):not([name="oDeliv"]):checked, #oForm select');
@@ -1073,8 +1081,8 @@ $("#oSend").onclick = async () => {
   if(!n || ph.replace(/\D/g, "").length < 6 || !ad){ $("#oErr").textContent = "Попълни имена, валиден телефон и офис/адрес."; return; }
   const c = calcCart(l), ref = "MG-" + Date.now().toString(36).toUpperCase();
   const lines = l.map(it => { const a = it.a || it; return `• ${a.title || "Картина"} – ${money(a.price || 0)}`; }).join("\n");
-  const t = `Поръчка ${ref}\nКартини:\n${lines}\nОбщо: ${money(c.total)}\nКлиент: ${n}\nТелефон: ${ph}\nКуриер: ${cour} (${deliv})\nОфис / Адрес: ${ad}\nПлащане: ${payLabel}`;
-  $("#oErr").textContent = "Изпращане на поръчката...";
+  const t = `Поръчка ${ref}\nКартини:\n${lines}\nОбщо: ${money(c.total)}\nКлиент: ${n}\nТелефон: ${ph}\nИмейл: ${em || "не е посочен"}\nКуриер: ${cour} (${deliv})\nОфис / Адрес: ${ad}\nПлащане: ${payLabel}`;
+  $("#oErr").textContent = "Обработване на поръчката...";
   $("#oSend").disabled = true;
   try {
     const body = new URLSearchParams({
@@ -1082,6 +1090,7 @@ $("#oSend").onclick = async () => {
       ref,
       customer: n,
       phone: ph,
+      email: em,
       courier: cour,
       delivery: deliv,
       address: ad,
@@ -1112,6 +1121,6 @@ $("#oSend").onclick = async () => {
   }
 };
 </script>
-  <form name="orders" method="POST" data-netlify="true" hidden><input type="text" name="ref"><input type="text" name="customer"><input type="text" name="phone"><input type="text" name="courier"><input type="text" name="delivery"><input type="text" name="address"><input type="text" name="payment"><textarea name="items"></textarea><input type="text" name="total"></form>
+  <form name="orders" method="POST" data-netlify="true" hidden><input type="text" name="ref"><input type="text" name="customer"><input type="text" name="phone"><input type="email" name="email"><input type="text" name="courier"><input type="text" name="delivery"><input type="text" name="address"><input type="text" name="payment"><textarea name="items"></textarea><input type="text" name="total"></form>
 </body>
 </html>
