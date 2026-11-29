@@ -1039,7 +1039,79 @@ $("#vcSend").onclick = async () => {
 };
 renderWall();
 renderFilters(); renderGrid(); renderCart(); reveal();
+  openOrder = function(){
+  const addr = $("#oAddr");
+  if(addr && !$("#oShipBox")){
+    const box = document.createElement("div");
+    box.id = "oShipBox";
+    box.style.margin = "10px 0";
+    box.innerHTML = `<div style="font-size:.85rem;opacity:.85;margin-bottom:6px">Куриер и доставка</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><label class="opt"><input type="radio" name="oCourier" value="Еконт" checked><span>Еконт</span></label><label class="opt"><input type="radio" name="oCourier" value="Спиди"><span>Спиди</span></label></div><div style="display:flex;gap:8px;flex-wrap:wrap"><label class="opt"><input type="radio" name="oDeliv" value="До офис / автомат" checked><span>До офис / автомат</span></label><label class="opt"><input type="radio" name="oDeliv" value="До личен адрес"><span>До адрес</span></label></div>`;
+    const wrap = addr.closest("label") || addr;
+    wrap.parentNode.insertBefore(box, wrap);
+    addr.placeholder = "Град и име/адрес на офис или автомат";
+    box.querySelectorAll('input[name="oDeliv"]').forEach(r => r.onchange = () => {
+      addr.placeholder = r.value === "До личен адрес" ? "Град, квартал, улица и номер" : "Град и име/адрес на офис или автомат";
+    });
+  }
+  $("#oForm").hidden = false;
+  $("#oDone").hidden = true;
+  $("#oErr").textContent = "";
+  $("#oSend").disabled = false;
+  $("#od").showModal();
+};
+$("#openCart").onclick = openOrder;
+$("#fCart").onclick = e => { e.preventDefault(); openOrder(); };
+$("#oSend").onclick = async () => {
+  const n = $("#oName").value.trim(), ph = $("#oPhone").value.trim(), ad = $("#oAddr").value.trim();
+  const cour = (document.querySelector('input[name="oCourier"]:checked') || {value:"Еконт"}).value;
+  const deliv = (document.querySelector('input[name="oDeliv"]:checked') || {value:"До офис / автомат"}).value;
+  const payEl = document.querySelector('#oForm input[type="radio"]:not([name="oCourier"]):not([name="oDeliv"]):checked, #oForm select');
+  const pay = payEl ? payEl.value : "cod";
+  const payLabel = pay === "revolut" ? "Revolut" : "Наложен платеж (при получаване)";
+  const l = items();
+  if(!l.length){ $("#oErr").textContent = "Количката е празна."; return; }
+  if(!n || ph.replace(/\D/g, "").length < 6 || !ad){ $("#oErr").textContent = "Попълни имена, валиден телефон и офис/адрес."; return; }
+  const c = calcCart(l), ref = "MG-" + Date.now().toString(36).toUpperCase();
+  const lines = l.map(it => { const a = it.a || it; return `• ${a.title || "Картина"} – ${money(a.price || 0)}`; }).join("\n");
+  const t = `Поръчка ${ref}\nКартини:\n${lines}\nОбщо: ${money(c.total)}\nКлиент: ${n}\nТелефон: ${ph}\nКуриер: ${cour} (${deliv})\nОфис / Адрес: ${ad}\nПлащане: ${payLabel}`;
+  $("#oErr").textContent = "Изпращане на поръчката...";
+  $("#oSend").disabled = true;
+  try {
+    const body = new URLSearchParams({
+      "form-name": "orders",
+      ref,
+      customer: n,
+      phone: ph,
+      courier: cour,
+      delivery: deliv,
+      address: ad,
+      payment: payLabel,
+      items: lines,
+      total: money(c.total)
+    }).toString();
+    const res = await fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body
+    });
+    if(!res.ok) throw new Error("fail");
+    const pi = pay === "revolut"
+      ? (SITE.revolutLink ? `<p>Сума за превод: <b>${money(c.total)}</b>. В основанието напиши <b>${ref}</b>: <a href="${SITE.revolutLink}" target="_blank" rel="noopener">Плати в Revolut</a></p>` : `<p>Сума за превод по Revolut: <b>${money(c.total)}</b> (основание: <b>${ref}</b>).</p>`)
+      : `<p>Плащане при получаване (наложен платеж) в <b>${cour}</b>: <b>${money(c.total)}</b>.</p>`;
+    $("#oDone").innerHTML = `<h3>Благодаря, ${n}!</h3><p>Поръчка <b>${ref}</b> е приета успешно! Ще се свържем с теб за потвърждение.</p>${pi}`;
+    $("#oForm").hidden = true;
+    $("#oDone").hidden = false;
+    if($("#oClose")) $("#oClose").onclick = () => $("#od").close();
+    if($("#oCopy")) $("#oCopy").onclick = async () => { try { await navigator.clipboard.writeText(t); $("#oCopy").textContent = "Копирано!"; } catch(e) {} };
+    cart = {};
+    save();
+    renderCart();
+  } catch(e) {
+    $("#oErr").textContent = "Възникна грешка при изпращането. Опитай отново.";
+    $("#oSend").disabled = false;
+  }
+};
 </script>
+  <form name="orders" method="POST" data-netlify="true" hidden><input type="text" name="ref"><input type="text" name="customer"><input type="text" name="phone"><input type="text" name="courier"><input type="text" name="delivery"><input type="text" name="address"><input type="text" name="payment"><textarea name="items"></textarea><input type="text" name="total"></form>
 </body>
 </html>
-          
