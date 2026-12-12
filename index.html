@@ -702,7 +702,7 @@ const SITE = {
    type: landscape | nature | stilllife | fantasy. Решетката е готова за до 40 творби.            */
 const CATS = {all:"Всички", landscape:"Пейзажи", nature:"Цветя и природа", stilllife:"Натюрморти", fantasy:"Фантазия"};
 const ARTS = [
-  {id:21,title:"Двойственост", type:"stilllife", price:130, size:"38 × 26 см", tech:"Авторска творба", medium:"other", framed:true, new:true, story:"Две кибритени клечки споделят един пламък — едната вече е изгоряла, а другата още носи червената си главичка. Образ на близост, контраст и двойственост.", col:["warm","yellow"]},
+  {id:21,title:"Двойственост", type:"stilllife", price:130, size:"38 × 26 см", tech:"Акварел и пастели", medium:"water", frameByRequest:true, new:true, story:"Две кибритени клечки споделят един пламък — едната вече е изгоряла, а другата още носи червената си главичка. Образ на близост, контраст и двойственост.", col:["warm","yellow"]},
   {id:17,title:"Октомврийска тишина",                type:"stilllife", price:140, note:"Арката рамкира есенния натюрморт като прозорец към небето — тиквите и цветята са подредени в тишина, а светлината пада върху плочите като последно топло напомняне за лятото.", story:"Арка, през която се вижда небето, и букет, подреден до тикви на слънчева маса. Картината е за тихия миг на есента — топла, спокойна и светла.", col:["blue","yellow"]},
   {id:20,title:"Вечер под лампичките",   type:"landscape", price:140, sold:true, story:"Гирлянд от жълти лампички, палма и тесен калдъръмен проход — вечерна улица, която свети със собствен цвят. Акварелът е оставен да тече в небето, а линията държи къщите.", col:["blue","yellow"]},
   {id:19,title:"Здрач над реката",        type:"landscape", price:160, sold:true, framed:true, story:"Слънцето се стопява над водата, докато лодка с червен вимпел чака на брега. Силуетите на алеята добавят тишина и усещане за вечерна разходка.", col:["green","blue"]},
@@ -732,9 +732,9 @@ const ST = {available:"Налична", reserved:"Резервирана", priva
 const normArts = () => ARTS.forEach(a => { a.st = a.sold ? "sold" : (a.status || "available"); a.buy = a.st === "available"; });
 normArts();
 const FRAME_DEFAULT = 40;   // цена (€) за дървена рамка с паспарту — за конкретна творба: frame:NN в списъка ARTS; framed:true = вече се продава в рамка
-const fadd = a => a.framed ? 0 : (a.frame != null ? a.frame : FRAME_DEFAULT);
-const unit = (a, o) => a.price + (o === 2 ? fadd(a) : 0);
-const fswHTML = a => a.framed ? '<p class="fnote">Продава се в рамка</p>' : `<div class="fsw" role="group" aria-label="Рамка и паспарту"><button data-f="1" aria-pressed="${a.fr !== 2}">Без рамка</button><button data-f="2" aria-pressed="${a.fr === 2}">В рамка +${fadd(a)} €</button></div>`;
+const fadd = a => (a.framed || a.frameByRequest) ? 0 : (a.frame != null ? a.frame : FRAME_DEFAULT);
+const unit = (a, o) => a.price + (o === 2 && !a.frameByRequest ? fadd(a) : 0);
+const fswHTML = a => a.frameByRequest ? '<p class="fnote">Без рамка · рамка може да се добави след уточнение на цената</p>' : a.framed ? '<p class="fnote">Продава се в рамка</p>' : `<div class="fsw" role="group" aria-label="Рамка и паспарту"><button data-f="1" aria-pressed="${a.fr !== 2}">Без рамка</button><button data-f="2" aria-pressed="${a.fr === 2}">В рамка +${fadd(a)} €</button></div>`;
 const FS = {med:"all", av:"all", col:"all"};
 const MEDS = {all:"Всички", water:"Акварел", oil:"Масло / акрил"};
 const AVS = {all:"Всички", available:"Налични", sold:"Продадени", reserved:"Резервирани", private:"Частна колекция"};
@@ -770,7 +770,7 @@ document.addEventListener("keydown", e => { if(e.key === "Escape") setOv(false);
 
 /* hero, лента, портрет */
 const f = ARTS.find(a => a.buy) || ARTS[0];
-$("#hf").innerHTML = `<button class="fr" data-o="${f.id}" aria-label="Детайли: ${f.title}">${f.new ? '<span class="newb">Най-нова</span>' : ""}<div class="im"><img src="${imgOf(f)}" alt="${f.title}"></div>${[1,2,3,4].map(i => `<svg class="cn c${i}" aria-hidden="true"><use href="#flr"/></svg>`).join("")}</button><figcaption><span><i>${f.title}</i><small>${tech(f)}${f.size ? " · " + f.size : ""} · оригинал със сертификат</small></span><b>${pHTML(f)}</b></figcaption>`;
+$("#hf").innerHTML = `<button class="fr" data-o="${f.id}" aria-label="Детайли: ${f.title}">${f.new ? '<span class="newb">Най-нова</span>' : ""}<div class="im"><img src="${imgOf(f)}" alt="${f.title}"></div>${[1,2,3,4].map(i => `<svg class="cn c${i}" aria-hidden="true"><use href="#flr"/></svg>`).join("")}</button><figcaption><span><i>${f.title}</i><small>${tech(f)}${f.size ? " · " + f.size : ""}${f.frameByRequest ? " · без рамка" : ""} · оригинал със сертификат</small></span><b>${pHTML(f)}</b></figcaption>`;
 const strip = ARTS.map((a, i) => `<img src="${imgOf(a)}" alt="${a.title}" data-o="${a.id}" loading="lazy" style="--m:${MC[i % MC.length]}">`).join("");
 $("#trk").innerHTML = strip + strip;
 $("#portrait").src = $("#portrait2").src = IMG.mark;
@@ -802,7 +802,7 @@ function openLb(id){
   const a = ARTS.find(x => x.id === id); if(!a) return; cur = id;
   const im = $("#lbImg"); im.src = imgOf(a); im.alt = a.title; im.style.transformOrigin = "50% 50%"; $("#zm").classList.remove("on"); $("#zm").classList.toggle("fm", a.fr === 2);
   $("#lbT").dataset.id = a.id;
-  $("#lbT").innerHTML = `<p class="k">${a.new ? "Най-нова · " : ""}${CATS[a.type] || "Акварел"} · <span class="stx ${a.st}">${ST[a.st]}</span></p><h3>${a.title}</h3><dl><dt>Техника</dt><dd>${tech(a)}</dd>${a.size ? `<dt>Размер</dt><dd>${a.size}</dd>` : ""}<dt>Статус</dt><dd>${ST[a.st]}</dd><dt>Сертификат</dt><dd>Да — за автентичност</dd></dl>${fswHTML(a)}${a.note ? `<p class="cn2"><b>Бележка на куратора</b>${a.note}</p>` : ""}<p>${a.desc || DESC}</p>${a.story ? `<p class="stb"><b>История на картината</b>${a.story}</p>` : ""}<div class="buy"><span class="pr">${a.st === "sold" ? "<s>" + money(a.price) + "</s>" : priceTxt(a)}</span>${a.buy ? '<button class="btn" id="lbAdd">Добави в количката</button>' : `<span class="k" style="margin:0">${ST[a.st]}</span>`}</div>${a.buy ? `<button class="inq" data-i="${a.id}">Запитване за картината</button>` : ""}<button class="lk2" id="lbWall">Пробна за стена →</button>`;
+  $("#lbT").innerHTML = `<p class="k">${a.new ? "Най-нова · " : ""}${CATS[a.type] || "Акварел"} · <span class="stx ${a.st}">${ST[a.st]}</span></p><h3>${a.title}</h3><dl><dt>Техника</dt><dd>${tech(a)}</dd>${a.size ? `<dt>Размер</dt><dd>${a.size}</dd>` : ""}<dt>Статус</dt><dd>${ST[a.st]}</dd>${a.frameByRequest ? "<dt>Рамка</dt><dd>Без рамка</dd>" : ""}<dt>Сертификат</dt><dd>Да — за автентичност</dd></dl>${fswHTML(a)}${a.note ? `<p class="cn2"><b>Бележка на куратора</b>${a.note}</p>` : ""}<p>${a.desc || DESC}</p>${a.story ? `<p class="stb"><b>История на картината</b>${a.story}</p>` : ""}<div class="buy"><span class="pr">${a.st === "sold" ? "<s>" + money(a.price) + "</s>" : priceTxt(a)}</span>${a.buy ? '<button class="btn" id="lbAdd">Добави в количката</button>' : `<span class="k" style="margin:0">${ST[a.st]}</span>`}</div>${a.buy ? `<button class="inq" data-i="${a.id}">Запитване за картината</button>` : ""}<button class="lk2" id="lbWall">Пробна за стена →</button>`;
   const b = $("#lbAdd"); if(b) b.onclick = () => { $("#lb").close(); add(a.id); };
   $("#lbWall").onclick = () => { $("#lb").close(); tryWall(a.id); };
   if(!$("#lb").open) $("#lb").showModal();
@@ -812,8 +812,8 @@ $("#lbX").onclick = () => $("#lb").close(); $("#lbP").onclick = () => step(-1); 
 $("#lb").addEventListener("keydown", e => { if(e.key === "ArrowLeft") step(-1); if(e.key === "ArrowRight") step(1); });
 
 /* количка и поръчка */
-const items = () => Object.keys(cart).map(id => { const a = ARTS.find(x => x.id == id); if(!a || !a.buy) return null; const o = cart[id] === 2 ? 2 : 1; return {...a, price:unit(a, o), title:a.title + (o === 2 ? " · в рамка" : "")}; }).filter(Boolean);
-function add(id){ cart[id] = (ARTS.find(x => x.id === id) || {}).fr === 2 ? 2 : 1; save(); renderCart(); toast("Добавена в количката"); }
+const items = () => Object.keys(cart).map(id => { const a = ARTS.find(x => x.id == id); if(!a || !a.buy) return null; const o = a.frameByRequest ? 1 : (cart[id] === 2 ? 2 : 1); return {...a, price:unit(a, o), title:a.title + (a.frameByRequest ? " · без рамка" : (o === 2 ? " · в рамка" : ""))}; }).filter(Boolean);
+function add(id){ const a = ARTS.find(x => x.id === id) || {}; cart[id] = (!a.frameByRequest && a.fr === 2) ? 2 : 1; save(); renderCart(); toast("Добавена в количката"); }
 function renderCart(){ const n = items().length, c = $("#count"); c.textContent = n; c.hidden = !n; }
 function renderOrder(){
   const l = items(), c = calcCart(l);
@@ -980,7 +980,7 @@ $("#ff").addEventListener("click", e => { const b = e.target.closest("[data-ff]"
 /* бързо запитване */
 function openInq(id){
   const a = ARTS.find(x => x.id === id); if(!a) return;
-  const fr = a.fr === 2 ? " (в рамка с паспарту)" : "", sz = a.size ? "размер " + a.size : "размер по запитване";
+  const fr = a.frameByRequest ? " (без рамка; рамка след уточнение на цената)" : (a.fr === 2 ? " (в рамка с паспарту)" : ""), sz = a.size ? "размер " + a.size : "размер по запитване";
   $("#iq").dataset.id = id;
   $("#iqSum").innerHTML = `<b>${a.title}</b>${fr} · ${tech(a)} · ${a.size || "размер — по запитване"}`;
   $("#iqText").value = `Здравейте, интересувам се от картината „${a.title}“${fr} — ${sz}. Моля, свържете се с мен.`;
@@ -997,7 +997,7 @@ $("#iqSend").onclick = async () => {
   const em = $("#iqEmail").value.trim(), a = ARTS.find(x => x.id === +$("#iq").dataset.id); if(!a) return;
   if(!okMail(em)){ $("#iqErr").textContent = "Въведи валиден имейл."; return; }
   $("#iqErr").textContent = ""; $("#iqSend").disabled = true;
-  const text = `Запитване за картина\nКартина: ${a.title}${a.fr === 2 ? " (в рамка с паспарту)" : ""}\n${a.size ? "Размер: " + a.size : "Размер: по запитване"}\nЦена: ${money(unit(a, a.fr || 1))}\n\n${$("#iqText").value}\n\nИмейл: ${em}`;
+  const text = `Запитване за картина\nКартина: ${a.title}${a.frameByRequest ? " (без рамка; рамка след уточнение на цената)" : (a.fr === 2 ? " (в рамка с паспарту)" : "")}\n${a.size ? "Размер: " + a.size : "Размер: по запитване"}\nЦена: ${money(unit(a, a.fr || 1))}\n\n${$("#iqText").value}\n\nИмейл: ${em}`;
   const sent = await sendForm("inquiry", `Запитване за „${a.title}“ — Marc Gallery`, text, {email:em, id:a.id, title:a.title, size:a.size || ""});
   $("#iqMsg").textContent = sent ? "Благодаря! Запитването е изпратено — ще ти отговоря на имейла." : "Отвори се имейл — изпрати го, за да стигне запитването до мен.";
   setTimeout(() => { $("#iqSend").disabled = false; }, 3000);
