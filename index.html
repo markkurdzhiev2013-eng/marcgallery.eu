@@ -294,10 +294,35 @@ body.promo .hd{top:40px}body.promo .hw{padding-top:170px}
 .fr .newb{top:14px;left:14px}
 .card .newb{top:70px;left:30px}
 @media(max-width:620px){.fr .newb{top:10px;left:10px;padding:5px 11px;font-size:.62rem}.card .newb{top:66px;left:24px;padding:5px 11px;font-size:.62rem}}
+
+/* ===== Коледна версия 2026/27: студен палитър, леки снежинки, празнични рамки ===== */
+:root{--cream:#eef3f6;--paper:#fdfcfa;--ink:#16222b;--ol:#175263;--ol2:#0d2f3d;--sage:#d7e6ea;--gold:#b08a3e;--gl:#e3c98a;--coral:#b4372f;--saf:#e8b64c;--sky:#9fd0ee;--mut:#4d5f68;--goldg:linear-gradient(135deg,#f3dc95,#a47e2e 24%,#ecd48b 50%,#8d6a22 76%,#dcbc6c)}
+body{background:linear-gradient(180deg,#e9f1f6 0%,#f4f7f5 34%,#eef3f6 100%)}
+body::before{background:radial-gradient(60vw 45vw at 0 8%,rgba(126,184,216,.5),transparent 62%),radial-gradient(55vw 45vw at 100% 30%,rgba(232,182,76,.2),transparent 62%),radial-gradient(60vw 45vw at 30% 100%,rgba(23,82,99,.22),transparent 62%)}
+body::after{opacity:.28}
+#snow{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none}
+.hero{background:radial-gradient(55vw 45vw at 82% 18%,rgba(232,182,76,.28),transparent 62%),radial-gradient(45vw 40vw at 6% 92%,rgba(126,184,216,.34),transparent 62%),radial-gradient(40vw 40vw at 55% 60%,rgba(180,55,47,.16),transparent 62%),linear-gradient(160deg,#0a2436,#123f52 52%,#0d3346)}
+.hero .lead{color:#d7e6ee}.hero .loc{color:#cfe3ee}
+.pbar{background:linear-gradient(90deg,#0d3346,#175263,#8c2f28,#175263,#0d3346);background-size:300% 100%}
+.pm{background:radial-gradient(50vw 40vw at 18% 28%,rgba(232,182,76,.16),transparent 62%),radial-gradient(45vw 40vw at 88% 82%,rgba(126,184,216,.3),transparent 62%),linear-gradient(180deg,#081c2a,#0e2f42 55%,#081824)}
+/* празнични рамки: ледено синьо + злато, с тънък дълбокозелен/червен акцент */
+.fr{background:linear-gradient(135deg,#e9d9a8,#b08a3e 22%,#7fb8d8 48%,#0d4a3a 72%,#e3c98a);box-shadow:0 50px 100px -30px rgba(4,24,38,.75),inset 0 0 0 2px rgba(255,255,255,.55),inset 0 0 0 8px rgba(13,51,70,.4),inset 0 0 0 11px rgba(140,47,40,.35)}
+.fr .im{background:linear-gradient(180deg,#ffffff,#eef4f7);box-shadow:inset 0 0 0 1px rgba(13,51,70,.3),inset 0 0 34px rgba(126,184,216,.22)}
+.mat{background:linear-gradient(150deg,#123f52,#175263 38%,#0d4a3a 68%,#8c2f28 130%);box-shadow:0 0 0 2px #fdfcfa,0 0 0 4px #b08a3e,0 0 0 5px rgba(126,184,216,.75),0 24px 40px -20px rgba(13,51,70,.55)}
+.card:hover .mat{box-shadow:0 0 0 2px #fdfcfa,0 0 0 4px #e3c98a,0 0 0 5px rgba(126,184,216,.9),0 40px 56px -22px rgba(13,51,70,.6)}
+.pp{background:linear-gradient(180deg,#ffffff,#eef4f7);box-shadow:inset 0 0 0 1px rgba(13,51,70,.18),inset 0 0 0 7px #ffffff,inset 0 0 0 8px rgba(176,138,62,.55)}
+.card.fv .mat{background:linear-gradient(135deg,#0d3346,#175263 45%,#0d4a3a 78%,#8c2f28 135%);box-shadow:0 0 0 2px #fdfcfa,0 0 0 4px #b08a3e,0 30px 46px -22px rgba(8,28,42,.8)}
+.fr2{background:linear-gradient(150deg,#123f52,#175263 40%,#0d4a3a 72%,#8c2f28 132%);box-shadow:0 0 0 2px #fdfcfa,0 0 0 4px #b08a3e,0 36px 56px -24px rgba(13,51,70,.55)}
+.lbi img{border-image:linear-gradient(135deg,#e9d9a8,#b08a3e,#7fb8d8,#0d4a3a) 1;background:linear-gradient(180deg,#ffffff,#eef4f7)}
+.lbt{background:#0d2f3d;border-left-color:rgba(227,201,138,.4)}
+.upsell{background:#e3f0f7;color:#0d3346}
+@media(max-width:700px){.pbar{font-size:.56rem;letter-spacing:.06em;gap:8px}.pbar .pb2{display:none}}
+@media(prefers-reduced-motion:reduce){#snow{display:none}.pbar{animation:none}}
+
 </style>
 </head>
 <body>
-<div class="pbar" id="pbar" hidden><span>✦ Празнична кампания · −20% на всички творби · 17.11 – 17.12</span><span class="pb2">· 2 творби = втората с −30%</span><a href="#aktsia">Виж →</a></div>
+<div class="pbar" id="pbar" hidden><span>❄ Коледна промоция · −35% на всяка картина · 23.12 – 31.01</span><span class="pb2">· при две картини още −25 € общо</span><a href="#aktsia">Виж →</a></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="flr" viewBox="0 0 64 64"><path d="M3 61C3 28 28 3 61 3M3 44C3 25 20 8 40 8M14 14c7 0 12 5 12 12M3 61c8-10 14-14 24-16M61 3c-10 8-14 14-16 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="14" cy="14" r="3" fill="currentColor"/></symbol>
 <symbol id="blm" viewBox="0 0 100 100"><g fill="currentColor"><ellipse cx="50" cy="24" rx="14" ry="24"/><ellipse cx="50" cy="24" rx="14" ry="24" transform="rotate(60 50 50)"/><ellipse cx="50" cy="24" rx="14" ry="24" transform="rotate(120 50 50)"/><ellipse cx="50" cy="24" rx="14" ry="24" transform="rotate(180 50 50)"/><ellipse cx="50" cy="24" rx="14" ry="24" transform="rotate(240 50 50)"/><ellipse cx="50" cy="24" rx="14" ry="24" transform="rotate(300 50 50)"/></g><g fill="#fff" fill-opacity=".28"><ellipse cx="50" cy="31" rx="7" ry="15"/><ellipse cx="50" cy="31" rx="7" ry="15" transform="rotate(60 50 50)"/><ellipse cx="50" cy="31" rx="7" ry="15" transform="rotate(120 50 50)"/><ellipse cx="50" cy="31" rx="7" ry="15" transform="rotate(180 50 50)"/><ellipse cx="50" cy="31" rx="7" ry="15" transform="rotate(240 50 50)"/><ellipse cx="50" cy="31" rx="7" ry="15" transform="rotate(300 50 50)"/></g><circle cx="50" cy="50" r="11" fill="#f0b429"/><circle cx="50" cy="50" r="5" fill="#b9701a"/></symbol>
@@ -343,25 +368,25 @@ body.promo .hd{top:40px}body.promo .hw{padding-top:170px}
     <span class="dc d-bl" data-d="c" data-k="d" data-s="21"></span><span class="dc d-tr" data-d="c" data-k="d" data-s="22"></span>
     <div class="pet" id="pet1" aria-hidden="true"></div>
     <div class="sec">
-      <p class="sc rv" style="text-align:center;color:#e6a23c">Winter Edit · празнична кампания</p>
-      <div class="bigp rv" aria-hidden="true">−20%</div>
+      <p class="sc rv" style="text-align:center;color:#e6a23c">Christmas Edit · най-голямата промоция на годината</p>
+      <div class="bigp rv" aria-hidden="true">−35%</div>
       <div class="pg">
         <div class="lg rv"><svg class="drip" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H400V10C384 10 378 42 366 42S348 10 330 10H262C248 10 244 30 234 30S220 10 206 10H122C108 10 104 36 92 36S76 10 60 10H0Z"/></svg>
-          <p class="k">17 ноември – 17 декември 2026</p><h3>−20% на всички творби</h3>
-          <p>Всяка оригинална творба в галерията е с празнична цена до 17 декември. Отстъпката се прилага автоматично навсякъде — в галерията, прегледа на цял екран и количката.</p>
+          <p class="k">23 декември 2026 – 31 януари 2027</p><h3>−35% на всяка картина</h3>
+          <p>Най-голямата промоция в Marc Gallery за цялата година: всяка оригинална картина е с −35% от 23 декември 2026 до 31 януари 2027 включително. Отстъпката се прилага автоматично навсякъде — в галерията, прегледа на цял екран и количката.</p>
           <div class="cdn"><div><b id="cdD">0</b><span>дни</span></div><div><b id="cdH">0</b><span>часа</span></div><div><b id="cdM">0</b><span>мин</span></div><div><b id="cdS">0</b><span>сек</span></div></div>
           <a class="btn" href="#galeria">Към колекцията</a>
         </div>
         <div class="lg rv"><svg class="drip" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H400V10C384 10 378 42 366 42S348 10 330 10H262C248 10 244 30 234 30S220 10 206 10H122C108 10 104 36 92 36S76 10 60 10H0Z"/></svg>
-          <p class="k">Комплект</p><h3>2 творби — втората с −30%</h3>
-          <p>При покупка на две творби втората (с по-ниската цена) е с допълнителни −30%. Изчисли го тук:</p>
+          <p class="k">Комплект</p><h3>Две картини — още −25 € общо</h3>
+          <p>При покупка на две картини количката автоматично маха още 25 € общо от сумата — след отстъпката от −35% за всяка. Изчисли го тук:</p>
           <label class="lb3" for="bA">Първа творба</label><select class="fld" id="bA"></select>
           <label class="lb3" for="bB">Втора творба</label><select class="fld" id="bB"></select>
           <div class="bres" id="bRes"></div>
           <button class="btn" id="bAdd">Добави и двете в количката</button>
         </div>
       </div>
-      <p class="fine2 rv">Валидно от 17.11 до 17.12.2026 за оригиналните творби в галерията. Комплектът важи за двойки творби — втората (с по-ниската цена) е с −30% върху вече намалената цена. Не се отнася за картини по поръчка.</p>
+      <p class="fine2 rv">Валидно от 23.12.2026 до 31.01.2027 включително за оригиналните картини в галерията. При две картини се прилагат допълнителни −25 € общо от сумата, веднъж за поръчката, след отстъпката от −35% за всяка картина. Не се отнася за картини по поръчка.</p>
     </div>
   </section>
 
@@ -544,7 +569,7 @@ body.promo .hd{top:40px}body.promo .hw{padding-top:170px}
         <div class="ti rv" style="--c:var(--coral)"><div class="d">Декември 2025</div><div class="med"><i><svg style="color:var(--coral)"><use href="#blm"/></svg></i></div><div class="cd cf"><h3>100 Artists of Europe</h3><p class="pl">Culturale Lab</p><p>Включване в проекта „100 артисти на Европа“ на Culturale Lab.</p><span class="tag">Международно</span></div></div>
         <div class="ti r rv" style="--c:#4f8fb8"><div class="d">Януари – Февруари 2026</div><div class="med"><i><svg style="color:#4f8fb8"><use href="#blm"/></svg></i></div><div class="cd cf"><h3>Да вървим напред</h3><p class="pl">Галерия „Паспарту“, Велико Търново</p><p>Съвместна изложба с Дона Георгиева (Дони) — среща между опита и младостта. Откриване: 16 януари, 18:30 ч.</p><span class="tag">Съвместна изложба</span></div></div>
         <div class="ti rv" style="--c:#c8901b"><div class="d">Август – Септември 2026</div><div class="med"><i><svg style="color:#e9a521"><use href="#blm"/></svg></i></div><div class="cd cf"><h3>Слънчеви мигове</h3><p class="pl">Галерия „Паспарту“, Велико Търново</p><p>Самостоятелна изложба с акварелни творби на Марк Курджиев.</p><span class="tag">Самостоятелна изложба</span></div></div>
-        <div class="ti r rv" style="--c:var(--plum)"><div class="d">Края на декември 2026</div><div class="med"><i><svg style="color:#7a3b5c"><use href="#blm"/></svg></i></div><div class="cd cf"><h3>Съвместна изложба</h3><p class="pl">Голяма група — професионални художници и любители на изкуството</p><p>Участие в голяма съвместна изложба, в която се срещат професионални художници и любители на изкуството.</p><p class="en">Joint Exhibition (Large Group — Professional Artists &amp; Art Lovers) · Late December 2026</p><span class="tag">Предстои</span></div></div>
+        <div class="ti r rv" style="--c:var(--plum)"><div class="d">21 декември 2026 – 3 януари 2027</div><div class="med"><i><svg style="color:#7a3b5c"><use href="#blm"/></svg></i></div><div class="cd cf"><h3>Съвместна изложба</h3><p class="pl">Галерия във Велико Търново</p><p>Марк участва с три творби. Изложбата може да се посети от 21.12.2026 до 03.01.2027 г.</p><p class="en">Joint Exhibition · Gallery in Veliko Tarnovo · Marc participates with three works · 21 December 2026 – 3 January 2027</p><span class="tag">Актуална изложба</span></div></div>
         <div class="ti rv" style="--c:#4f8fb8"><div class="d">Януари 2027</div><div class="med"><i><svg style="color:#4f8fb8"><use href="#blm"/></svg></i></div><div class="cd cf"><h3>Съвместна изложба с учител и деца</h3><p class="pl">Галерия „Паспарту“, Велико Търново</p><p>Съвместна изложба с учител и деца в галерия „Паспарту“.</p><p class="en">Joint Exhibition with a Teacher and Children · Passepartout Gallery, Veliko Tarnovo</p><span class="tag">Предстои</span></div></div>
         <div class="ti r rv" style="--c:#c8901b"><div class="d">5 – 11 февруари 2027</div><div class="med"><i><svg style="color:#e9a521"><use href="#blm"/></svg></i></div><div class="cd cf"><h3>Съвместна изложба (участие) в Лондон</h3><p class="pl">Галерия Espacio · 159 Bethnal Green Road, Лондон E2 7DG</p><p>Участие в съвместна изложба в галерия Espacio, Лондон.</p><p class="en">Joint Exhibition (Participation) in London · Espacio Gallery · 5–11 February 2027</p><span class="tag">Международно · Предстои</span></div></div>
         <div class="ti rv" style="--c:var(--ol)"><div class="d">Отличие</div><div class="med"><i><svg style="color:#6b8a3a"><use href="#blm"/></svg></i></div><div class="cd cf"><h3>3-то място</h3><p class="pl">Национален ученически конкурс за изобразително изкуство</p><p>Трето място в национален конкурс за изобразително изкуство.</p><span class="tag">Национално</span></div></div>
@@ -727,7 +752,7 @@ const ARTS = [
 ];
 /* ============================================================================ */
 /* ===== празнична кампания, статуси, цени ===== */
-const PROMO = {from:"2026-11-17", to:"2026-12-17", pct:20, bundlePct:30};   // кампания: −20% на всички творби; комплект: втората (по-ниската цена) с −30%
+const PROMO = {from:"2026-12-23", to:"2027-01-31", pct:35, bundleOff:25};   // коледна кампания: −35% на всяка картина; при две картини още −25 € общо, веднъж за поръчката
 const PON = (Date.now() >= new Date(PROMO.from + "T00:00:00") && Date.now() <= new Date(PROMO.to + "T23:59:59")) || (/[?&]promo=1/.test(location.search) && !/marcgallery\.eu$/.test(location.hostname));
 const ST = {available:"Налична", reserved:"Резервирана", private:"Частна колекция", sold:"Продадена"};   // статус на творбата: status:"reserved" | "private" | sold:true
 const normArts = () => ARTS.forEach(a => { a.st = a.sold ? "sold" : (a.status || "available"); a.buy = a.st === "available"; });
@@ -743,9 +768,11 @@ const COLS = {all:["Всички",""], blue:["Сини","#4f8fb8"], green:["Зе
 const sale = a => PON ? Math.round(a.price * (100 - PROMO.pct)) / 100 : a.price;
 function calcCart(l){
   const rows = l.map(a => ({a, base:a.price, sale:sale(a)})).sort((x, y) => y.sale - x.sale);
-  let sub = 0, promo = 0, bundle = 0;
-  rows.forEach((r, i) => { r.bd = (PON && i % 2 === 1) ? Math.round(r.sale * PROMO.bundlePct) / 100 : 0; r.final = Math.round((r.sale - r.bd) * 100) / 100; sub += r.base; promo += r.base - r.sale; bundle += r.bd; });
-  return {rows, sub, promo, bundle, total: Math.round((sub - promo - bundle) * 100) / 100};
+  let sub = 0, promo = 0;
+  rows.forEach(r => { r.bd = 0; r.final = r.sale; sub += r.base; promo += r.base - r.sale; });
+  const afterPromo = Math.round((sub - promo) * 100) / 100;
+  const bundle = (PON && rows.length >= 2) ? Math.min(PROMO.bundleOff, afterPromo) : 0;
+  return {rows, sub, promo, bundle, total: Math.max(0, Math.round((afterPromo - bundle) * 100) / 100)};
 }
 const pHTML = a => { const p = unit(a, a.fr || 1); return PON && a.buy ? `<s>${money(p)}</s> <b>${money(Math.round(p * (100 - PROMO.pct)) / 100)}</b>` : money(p); };
 const priceTxt = a => a.st === "private" ? "Не се продава" : a.st === "sold" ? money(a.price) : pHTML(a);
@@ -818,10 +845,10 @@ function add(id){ const a = ARTS.find(x => x.id === id) || {}; cart[id] = (!a.fr
 function renderCart(){ const n = items().length, c = $("#count"); c.textContent = n; c.hidden = !n; }
 function renderOrder(){
   const l = items(), c = calcCart(l);
-  $("#items").innerHTML = (l.length ? c.rows.map(r => `<div class="row"><img src="${imgOf(r.a)}" alt=""><div><strong>${r.a.title}</strong><br><small>${tech(r.a)} · ${PON ? `<s>${money(r.base)}</s> ` : ""}${money(r.final)}${r.bd ? ` <em class="bn">(−${PROMO.bundlePct}% комплект)</em>` : ""}</small></div><button data-r="${r.a.id}">Премахни</button></div>`).join("") : '<p class="empty">Количката е празна. Добави творба от галерията.</p>') + (PON && l.length === 1 ? `<p class="upsell">Добави още една творба — втората (с по-ниската цена) е с допълнителни −${PROMO.bundlePct}%!</p>` : "");
+  $("#items").innerHTML = (l.length ? c.rows.map(r => `<div class="row"><img src="${imgOf(r.a)}" alt=""><div><strong>${r.a.title}</strong><br><small>${tech(r.a)} · ${PON ? `<s>${money(r.base)}</s> ` : ""}${money(r.final)}</small></div><button data-r="${r.a.id}">Премахни</button></div>`).join("") : '<p class="empty">Количката е празна. Добави творба от галерията.</p>') + (PON && l.length === 1 ? `<p class="upsell">Добави още една картина — при две картини количката автоматично маха още −25 € общо от сумата!</p>` : "");
   $$("#items [data-r]").forEach(b => b.onclick = () => { delete cart[b.dataset.r]; save(); renderCart(); renderOrder(); });
   $("#oFields").hidden = $("#oTotal").hidden = !l.length;
-  $("#oTotal").innerHTML = (PON && l.length ? `<div class="sm"><span>Междинна сума</span><span>${money(c.sub)}</span></div><div class="sm"><span>Празнична отстъпка −${PROMO.pct}%</span><span>−${money(c.promo)}</span></div>${c.bundle ? `<div class="sm"><span>Комплект: втората с −${PROMO.bundlePct}%</span><span>−${money(c.bundle)}</span></div>` : ""}` : "") + `<div class="tt"><span>Общо</span><span id="total">${money(c.total)}</span></div>`;
+  $("#oTotal").innerHTML = (PON && l.length ? `<div class="sm"><span>Междинна сума</span><span>${money(c.sub)}</span></div><div class="sm"><span>Празнична отстъпка −${PROMO.pct}%</span><span>−${money(c.promo)}</span></div>${c.bundle ? `<div class="sm"><span>Две картини: допълнителна отстъпка</span><span>−${money(c.bundle)}</span></div>` : ""}` : "") + `<div class="tt"><span>Общо</span><span id="total">${money(c.total)}</span></div>`;
 }
 function openOrder(){ $("#oForm").hidden = false; $("#oDone").hidden = true; $("#oErr").textContent = ""; $("#oSend").disabled = false; renderOrder(); $("#od").showModal(); }
 $("#openCart").onclick = openOrder; $("#fcart").onclick = e => { e.preventDefault(); openOrder(); };
@@ -831,7 +858,7 @@ $("#oSend").onclick = async () => {
   const n = $("#oName").value.trim(), ph = $("#oPhone").value.trim(), ad = $("#oAddr").value.trim(), pay = document.querySelector("input[name=pay]:checked").value;
   if(!n || ph.replace(/\D/g, "").length < 6 || !ad){ $("#oErr").textContent = "Попълни имена, телефон и адрес за доставка."; return; }
   const l = items(), c = calcCart(l), ref = "MG-" + Date.now().toString(36).toUpperCase();
-  const t = `Поръчка ${ref}\nИмена: ${n}\nТелефон: ${ph}\nАдрес: ${ad}\nПлащане: ${pay === "revolut" ? "Revolut" : "Наложен платеж"}\n\n` + c.rows.map(r => `• ${r.a.title}${r.a.size ? " (" + r.a.size + ")" : ""} — ${money(r.base)}${PON ? " → " + money(r.final) : ""}`).join("\n") + (PON ? `\n\nМеждинна сума: ${money(c.sub)}\nПразнична отстъпка −${PROMO.pct}%: −${money(c.promo)}${c.bundle ? `\nКомплект (втората −${PROMO.bundlePct}%): −${money(c.bundle)}` : ""}` : "") + `\n\nОбщо: ${money(c.total)}`;
+  const t = `Поръчка ${ref}\nИмена: ${n}\nТелефон: ${ph}\nАдрес: ${ad}\nПлащане: ${pay === "revolut" ? "Revolut" : "Наложен платеж"}\n\n` + c.rows.map(r => `• ${r.a.title}${r.a.size ? " (" + r.a.size + ")" : ""} — ${money(r.base)}${PON ? " → " + money(r.final) : ""}`).join("\n") + (PON ? `\n\nМеждинна сума: ${money(c.sub)}\nПразнична отстъпка −${PROMO.pct}%: −${money(c.promo)}${c.bundle ? `\nДве картини (допълнителна отстъпка): −${money(c.bundle)}` : ""}` : "") + `\n\nОбщо: ${money(c.total)}`;
   const mail = `mailto:${SITE.email}?subject=${encodeURIComponent("Нова поръчка " + ref + " — Marc Gallery")}&body=${encodeURIComponent(t)}`;
   $("#oSend").disabled = true; let sent = false;
   if(SITE.orderEndpoint){ try { const r = await fetch(SITE.orderEndpoint, {method:"POST", headers:{"Content-Type":"application/json", Accept:"application/json"}, body:JSON.stringify({ref, name:n, phone:ph, address:ad, payment:pay, total:c.total, currency:"EUR", items:c.rows.map(r => ({id:r.a.id, title:r.a.title, price:r.final})), text:t})}); sent = r.ok; } catch(e){} }
@@ -948,12 +975,12 @@ function petals(el, cols){ let s = ""; for(let i = 0; i < 16; i++){ s += `<i sty
 petals($("#pet2"), ["#e2603f", "#e8869b", "#f0b429"]);
 if(PON){
   document.body.classList.add("promo"); $("#pbar").hidden = false; $("#aktsia").hidden = false;
-  petals($("#pet1"), ["#c0392b", "#e6a23c", "#d96b8a"]);
+  petals($("#pet1"), ["#bfe3f5", "#e6a23c", "#7fb8d8"]);
   const tick = () => { const ms = new Date(PROMO.to + "T23:59:59") - Date.now(); if(ms <= 0) return; $("#cdD").textContent = Math.floor(ms / 864e5); $("#cdH").textContent = Math.floor(ms / 36e5) % 24; $("#cdM").textContent = Math.floor(ms / 6e4) % 60; $("#cdS").textContent = Math.floor(ms / 1e3) % 60; };
   tick(); setInterval(tick, 1000);
   const opts = ARTS.filter(a => a.buy).map(a => `<option value="${a.id}">${a.title} — ${money(a.price)}</option>`).join("");
   $("#bA").innerHTML = $("#bB").innerHTML = opts; $("#bB").selectedIndex = Math.min(1, ARTS.filter(a => a.buy).length - 1);
-  const bc = () => { const a = ARTS.find(x => x.id == $("#bA").value), b = ARTS.find(x => x.id == $("#bB").value); if(!a || !b || a.id === b.id){ $("#bRes").innerHTML = "<p>Избери две различни творби.</p>"; return null; } const c = calcCart([a, b]); $("#bRes").innerHTML = c.rows.map(r => `<div class="sm"><span>${r.a.title}</span><span>${money(r.base)} → <b>${money(r.final)}</b></span></div>`).join("") + `<div class="tt"><span>Общо</span><span>${money(c.total)}</span></div><p class="sv">Спестяваш ${money(c.sub - c.total)}</p>`; return [a, b]; };
+  const bc = () => { const a = ARTS.find(x => x.id == $("#bA").value), b = ARTS.find(x => x.id == $("#bB").value); if(!a || !b || a.id === b.id){ $("#bRes").innerHTML = "<p>Избери две различни творби.</p>"; return null; } const c = calcCart([a, b]); $("#bRes").innerHTML = c.rows.map(r => `<div class="sm"><span>${r.a.title}</span><span>${money(r.base)} → <b>${money(r.final)}</b></span></div>`).join("") + (c.bundle ? `<div class="sm"><span>Две картини: допълнителна отстъпка</span><span>−${money(c.bundle)}</span></div>` : "") + `<div class="tt"><span>Общо</span><span>${money(c.total)}</span></div><p class="sv">Спестяваш ${money(Math.round((c.sub - c.total) * 100) / 100)}</p>`; return [a, b]; };
   $("#bA").onchange = $("#bB").onchange = bc; bc();
   $("#bAdd").onclick = () => { const p = bc(); if(!p) return; p.forEach(a => cart[a.id] = 1); save(); renderCart(); toast("Двете творби са в количката"); };
 } else { $$('a[href="#aktsia"]').forEach(a => { const li = a.closest("li"); (li || a).remove(); }); }
@@ -1047,6 +1074,52 @@ $("#vcSend").onclick = async () => {
 };
 renderWall();
 renderFilters(); renderGrid(); renderCart(); reveal();
+</script>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+<script>
+/* Леки снежинки през целия сайт: фиксиран слой, не закрива съдържанието, без кликове. */
+(function(){
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var cv = document.getElementById("snow"); if(!cv) return;
+  var ctx = cv.getContext("2d"); if(!ctx) return;
+  var W=0,H=0,flakes=[],raf=0,last=0;
+  function resize(){
+    var dpr = Math.min(window.devicePixelRatio||1, 1.5);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    var n = W < 700 ? 46 : Math.min(110, Math.round(W/14));
+    flakes = [];
+    for(var i=0;i<n;i++){
+      var depth = Math.random(); /* 0 далеч, 1 близо: лек 3D паралакс */
+      flakes.push({x:Math.random()*W, y:Math.random()*H, r:.7+depth*2.1,
+        vy:14+depth*34, sway:6+depth*16, ph:Math.random()*6.283,
+        sp:.35+Math.random()*.7, a:.16+depth*.42});
+    }
+  }
+  function frame(t){
+    var dt = Math.min(50, t-(last||t))/1000; last=t;
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle = "#ffffff";
+    for(var i=0;i<flakes.length;i++){ var f=flakes[i];
+      f.y += f.vy*dt; f.ph += f.sp*dt;
+      var x = f.x + Math.sin(f.ph)*f.sway;
+      if(f.y > H+6){ f.y=-6; f.x=Math.random()*W; }
+      ctx.globalAlpha = f.a;
+      ctx.beginPath(); ctx.arc(x,f.y,f.r,0,6.283); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    raf = requestAnimationFrame(frame);
+  }
+  resize();
+  var rz; window.addEventListener("resize", function(){ clearTimeout(rz); rz=setTimeout(resize,180); });
+  document.addEventListener("visibilitychange", function(){
+    if(document.hidden){ cancelAnimationFrame(raf); raf=0; last=0; }
+    else if(!raf){ raf=requestAnimationFrame(frame); }
+  });
+  raf = requestAnimationFrame(frame);
+})();
 </script>
 </body>
 </html>
